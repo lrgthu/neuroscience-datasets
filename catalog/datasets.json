@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "dataset_count": 115,
-  "input_sha256": "b752d5bf8fff3d8d435e217dfd97ede436055e985bdc56ae78150d54b0a78b77",
+  "dataset_count": 116,
+  "input_sha256": "67603724ac6cde818de7b688e204aed9d8aedd444721802e20430ea4ffa2ba90",
   "datasets": [
     {
       "id": "chang_speech_avatar_ecog",
@@ -8766,6 +8766,78 @@
       "last_verified": "2026-11-25",
       "card_markdown": "# IBL Multi-Lab Reproducible Electrophysiology Repeated-Site Benchmark (`IBL-Repro`)\n\n## 1. Overview & Experimental Paradigm\n- **Core Contribution**: Provides computational neuroscience's **only large-scale, 10-laboratory ground-truth replicate cohort at the exact same stereotaxic brain trajectory** (`International Brain Laboratory / Banga et al., eLife, 2024/2025`), alongside the companion multi-lab behavioral reproducibility benchmark (`DANDI:000045`, `Aguillon-Rodriguez et al., eLife, 2021`).\n- **Why `IBL-Repro` Is Distinct from `IBL-BWM` (`ibl_brain_wide_map`)**:\n  - **`ibl_brain_wide_map` (`Nature 2025`)** tiles the *entire* brain sparsely (`~2+` insertions per region across `279` areas) for whole-brain functional cartography.\n  - **`ibl_reproducible_ephys` (`eLife 2024/2025`, `paper-reproducible-ephys`)** concentrates **`121` independent probe insertions (`82` passing full `RIGOR` QC) across `10` laboratories** onto **one single standardized trajectory** (`AP −2.0 mm`, `ML −2.24 mm`, `4.0 mm` depth at `15°` coronal angle) simultaneously traversing **5 benchmark regions**: anterior visual / posterior parietal cortex (`VISa/PPC`), hippocampal `CA1`, dentate gyrus (`DG`), lateral posterior thalamus (`LP`), and posterior thalamic nucleus (`PO`). This dense `~8–12×/lab` replication makes `IBL-Repro` the premier benchmark for **multi-session stitching (`POYO`, `NDT2`, `CEBRA`, `LFADS`), cross-animal alignment, and institutional batch-effect auditing**.\n\n## 2. Recording Specifications & Preprocessing\n- **RIGOR Standardization**: Identical Neuropixels 1.0 hardware, `pykilosort` spike sorting, `IBL-allen` lasing/serial-section two-photon tomography `CCFv3` registration, `3`-camera infrared video (`60 Hz` left/body, `150 Hz` right face), wheel rotary encoder, and standardized `2AFC` visual contrast + `80:20` block-prior decision task.\n- **Exact Repository Mapping**:\n  1. **Repeated-Site Electrophysiology (`121` sessions / `82` QC-passing)**: Stored in `s3://ibl-brain-wide-map-public` and `DANDI:000409`, indexed specifically via the frozen `ONE-api` tag `2022_Q4_IBL_et_al_RepeatedSite` (and `paper-reproducible-ephys` session lists).\n  2. **Behavioral Reproducibility Cohort (`DANDI:000045`, `6,615` NWB files, `~98 GB`)**: Full training-to-expert psychometric trajectories across labs (`Aguillon-Rodriguez et al., eLife, 2021`).\n\n## 3. Canonical Splits, Noise Ceiling & Modeling Pitfalls\n- **Standard Evaluation Split**:\n  1. **Leave-One-Laboratory-Out (`LOLO`, `10` folds)**: Train multi-session neural foundation models or cross-animal decoders on `9` labs (`~74` sessions) and test zero-shot or few-shot readout alignment on the held-out `10th` lab.\n  2. **Lab-Identity Adversarial / Permutation Audit**: Test whether learned session embeddings predict `laboratory_id` above chance (`permutation test permuting mouse-to-lab assignments`, NEVER permuting neurons within the same mouse!).\n- **Critical Modeling Pitfalls**:\n  1. **Permute Mice, Never Neurons, When Testing Lab Effects**: Neurons recorded on the same probe share animal-specific anatomy, arousal, and targeting offsets; treating neurons as independent units inflates Type-I false positives massively—always treat **insertion/mouse** as the unit of random-effects or permutation inference (`Banga et al., 2025`).\n  2. **Control for Micro-Anatomical `(x, y, z)` Trajectory Offset**: Even with standardized stereotaxic surgery, physical probe tracks vary by `±250–400 µm` across animals; include exact `channels.x, y, z` `CCFv3` coordinates and `Lightning Pose` movement features in regression/encoding models before attributing regional variance to lab drift.\n  3. **Use the Official `RIGOR` Filter (`82 / 121` Sessions)**: Unfiltered replicates include sessions intentionally retained to study QC failure modes (high electrical noise, missed histological targets, `<400` trials).\n\n## 4. Programmatic Download & Quickstart\n```bash\n# 1. Query the exact Repeated-Site Neuropixels cohort via IBL ONE-api (zero credentials needed)\nuv run --with ONE-api python -c \"\nfrom one.api import ONE\none = ONE(base_url='https://openalyx.internationalbrainlab.org', silent=True)\npids = one.search_insertions(django='session__projects__name__icontains,ibl_neuropixel_brainwide_01',\n                             datasets='*2022_Q4_IBL_et_al_RepeatedSite*')\nprint('Repeated-Site probe insertions:', len(pids))\n\"\n\n# 2. Companion multi-lab behavioral NWB dataset on DANDI (DANDI:000045)\nuvx dandi ls DANDI:000045 | head -n 5\n```\n\n## 5. Verified Primary References\n- **`ibl2025reproducible`**: International Brain Laboratory, Banga, K., Benson, J., Bhagat, J., et al. (2025). *Reproducibility of in vivo electrophysiological measurements in mice*. eLife, 13, RP100840 (`10.7554/elife.100840.3`).\n- **`ibl2021standardized`**: The International Brain Laboratory, Aguillon-Rodriguez, V., Angelaki, D. E., et al. (2021). *Standardized and reproducible measurement of decision-making in mice*. eLife, 10, e63711 (`10.7554/elife.63711`).",
       "resolved_bibtex": "@article{ibl2025reproducible,\n  title = {Reproducibility of in vivo electrophysiological measurements in mice},\n  author = {Kush Banga and Julius Benson and Jai Bhagat and Dan Biderman and Daniel Birman and Niccolò Bonacchi and Sebastian A. Bruijns and Kelly L. Buchanan and Robert A. A. Campbell and Matteo Carandini and Gaelle A. Chapuis and Anne K. Churchland and M. Felicia Davatolhagh and Hyun Dong Lee and Mayo Faulkner and Berk Gerçek and Fei Hu and Julia M. Huntenburg and Cole Hurwitz and Anup Khanal and Christopher S. Krasniak and Petrina Lau and Christopher Langfield and Nancy Mackenzie and Guido T. Meijer and Nathaniel J Miska and Zeinab Mohammadi and Jean‐Paul Noel and Liam Paninski and Alejandro Pan-Vazquez and Cyrille Rossant and Noam Roth and Michael M. Schartner and Karolina Z. Socha and Nicholas A. Steinmetz and Karel Svoboda and Marsa Taheri and Anne E Urai and Shuqi Wang and Miles J. Wells and Steven Jon West and Matthew R Whiteway and Olivier Winter and Ilana B. Witten and Yizi Zhang},\n  journal = {eLife},\n  year = {2025},\n  doi = {10.7554/elife.100840.3},\n  url = {https://doi.org/10.7554/elife.100840.3},\n}\n\n@article{ibl2021standardized,\n  title = {Standardized and reproducible measurement of decision-making in mice},\n  author = {Valeria Aguillon-Rodriguez and Dora E. Angelaki and Hannah M. Bayer and Niccolò Bonacchi and Matteo Carandini and Fanny Cazettes and Gaelle A. Chapuis and Anne K. Churchland and Yang Dan and Eric E. J. DeWitt and Mayo Faulkner and Hamish Forrest and Laura M. Haetzel and Michael Häusser and Sonja B. Hofer and Fei Hu and Anup Khanal and Christopher S. Krasniak and Inês C. Laranjeira and Zachary F. Mainen and Guido T. Meijer and Nathaniel J Miska and Thomas D. Mrsic‐Flogel and Masayoshi Murakami and Jean‐Paul Noel and Alejandro Pan-Vazquez and Cyrille Rossant and Joshua I. Sanders and Karolina Z. Socha and Rebecca Terry and Anne E Urai and Hernando Martínez Vergara and Miles J. Wells and Christian J. Wilson and Ilana B. Witten and Lauren E. Wool and Anthony M. Zador},\n  journal = {eLife},\n  year = {2021},\n  doi = {10.7554/elife.63711},\n  url = {https://doi.org/10.7554/elife.63711},\n}"
+    },
+    {
+      "id": "kim_li_alm_memory",
+      "name": "Long-Term Motor Memory Chronic ALM 2-Photon Imaging (Kim, Daie & Li 2024)",
+      "short_name": "ALM-Memory-2P",
+      "category": "rodent_circuits_population",
+      "species": [
+        "mouse"
+      ],
+      "modalities": [
+        "Two_Photon",
+        "Behavior"
+      ],
+      "domains": [
+        "motor_reaching",
+        "working_memory",
+        "decision_making"
+      ],
+      "year": 2024,
+      "summary_en": "Months-long chronic 2-photon calcium imaging of mouse anterior lateral motor cortex (ALM) across learning, home-cage retention, and multi-task skill acquisition in tactile delayed-response tasks (Kim, Daie & Li, Nature 2024; DANDI:001188, 61.6 GB standardized NWB).",
+      "summary_zh": "小鼠前外侧运动皮层（ALM）跨数月慢性双光子钙成像长时程运动记忆基准（Kim, Daie & Li, Nature 2024；DANDI:001188，61.6 GB 标准化 NWB 格式），追踪同一视场（FOV）神经元群在延迟触觉抉择学习与数月记忆保持中的组合编码稳定性。",
+      "scale": {
+        "n_subjects": 27,
+        "hours_per_subject": 3.0,
+        "total_hours": 80.0,
+        "n_stimuli": 2,
+        "n_channels_or_voxels": "600–2,300 segmented L2/3 ALM ROIs per session (`ROI Response Series`) imaged across repeated FOVs (`FOV1`, `FOV2`) spanning 15–90+ days",
+        "sampling_rate_or_tr": "6.0 Hz multi-plane 2-photon fluorescence (`starting_time.attrs['rate'] = 6.0`) + trial-resolved pole-in, go-cue, and directional lick outcomes"
+      },
+      "brain_regions": [
+        "Mouse_Anterior_Lateral_Motor_Cortex_ALM_Layer2_3"
+      ],
+      "data_formats": [
+        "NWB"
+      ],
+      "access": {
+        "tier": "open",
+        "license": "CC-BY-4.0",
+        "primary_portal": "DANDI",
+        "accession_ids": [
+          "DANDI:001188"
+        ],
+        "urls": {
+          "homepage": "https://dandiarchive.org/dandiset/001188",
+          "paper": "https://doi.org/10.1038/s41586-024-08193-3"
+        },
+        "download_cli": "uvx dandi download DANDI:001188"
+      },
+      "modeling": {
+        "recommended_tasks": [
+          "cross_day_decoder_degradation_and_manifold_alignment",
+          "single_cell_turnover_vs_population_geometry_invariance",
+          "motor_memory_consolidation_and_multi_task_interference"
+        ],
+        "standard_splits": "Chronological session holdouts within the same FOV (`Day 0 -> Day +15 -> Day +83`) paired with within-session interleaved block split-half calibration (`40%` calibration prefix vs. `60%` held-out evaluation trials).",
+        "noise_ceiling_or_repeat_structure": "Within-session interleaved trial block reliability on `GoodTrials` (`HitL | HitR | ErrL | ErrR`) subtracting pre-pole baseline (`[0.2 s, 1.2 s]`) from peri-cue delay/response fluorescence (`[CueTime - 0.8 s, CueTime + 1.2 s]`).",
+        "key_pitfalls": [
+          "VARIABLE SEGMENTED ROI COUNTS ACROSS WEEKS (`N_t1 != N_t2`): Individual NWB sessions (`e.g., FOV1-2021-11-24` vs. `FOV1-2021-12-09` vs. `FOV1-2022-02-15`) store session-segmented `ROI Response Series` of differing widths (`688` to `2,291` ROIs); never assume column `j` is the same cell across files without explicit spatial mask matching or `O(r)` latent-manifold alignment!",
+          "TRIAL QUALITY & OPTOGENETIC METADATA FILTERING: Always inspect `intervals/trials/GoodTrials` and `PhotostimulationType` before pooling trials so early-lick (`LickEarly`) or optogenetic perturbation conditions are separated from unperturbed choice dynamics."
+        ]
+      },
+      "citations": {
+        "primary_bib_keys": [
+          "kim2024combinatorial"
+        ],
+        "related_bib_keys": [],
+        "primary_doi_or_arxiv": "10.1038/s41586-024-08193-3"
+      },
+      "card_path": "cards/rodent_circuits_population/kim_li_alm_memory.md",
+      "last_verified": "2026-11-27",
+      "card_markdown": "# Long-Term Motor Memory Chronic ALM 2-Photon Imaging (`kim_li_alm_memory`)\n\n## 1. Overview & Experimental Paradigm\n- **Core Contribution**: Published by `Kim, Daie & Li (Nature, 2024)` and openly archived on `DANDI:001188` (`61.6 GB`, unauthenticated S3 NWB access), this dataset tracks thousands of `L2/3` premotor neurons in mouse **anterior lateral motor cortex (`ALM`)** across **up to 3+ months** (`15–90+` days) during tactile delayed-response motor skill learning and long-term memory retention.\n\n## 2. Recording Specifications & Preprocessing\n- **Modality**: Multi-plane `6.0 Hz` 2-photon calcium imaging (`processing/ophys/Fluorescence/ROI Response Series`, `starting_time.attrs['rate'] = 6.0`) paired with trial-level event timing (`start_time`, `PoleInTime`, `CueTime`, `HitL`, `HitR`, `ErrL`, `ErrR`, `GoodTrials`, `PhotostimulationType`).\n\n## 3. Canonical Splits, Noise Ceiling & Modeling Pitfalls\n- **Standard Longitudinal Split**: Compare within-session interleaved block split-half reliability (`0h` baseline) against `+15d` and `+83d` chronic `FOV1` sessions using split-calibrated `O(r)` latent-manifold alignment (`Procrustes` / `CCA`).\n- **Critical Modeling Pitfalls**:\n  1. **Session-Specific ROI Counts (`N_a != N_b`)**: Different session NWBs segment different total ROI counts (`e.g., 1,100` vs. `688` vs. `2,291` in `sub-BAYLORJH035`); use latent subspace bases (`P_t in R^{N_t x r}`) or explicit ROI spatial footprint registration rather than raw column index matching.\n  2. **Filter `GoodTrials` & `PhotostimulationType`**: Exclude `LickEarly` / non-response trials and stratify by `PhotostimulationType` before fitting stationary behavioral encoders.\n\n## 4. Programmatic Download & Quickstart\n```bash\nuvx dandi download DANDI:001188\n```\n\n## 5. Verified Primary References\n- **`kim2024combinatorial`**: Kim, J.-H., Daie, K., & Li, N. (2024). *A combinatorial neural code for long-term motor memory*. Nature (`10.1038/s41586-024-08193-3`).",
+      "resolved_bibtex": "@article{kim2024combinatorial,\n  title = {A combinatorial neural code for long-term motor memory},\n  author = {Jae-Hyun Kim and Kayvon Daie and Nuo Li},\n  journal = {Nature},\n  year = {2024},\n  doi = {10.1038/s41586-024-08193-3},\n  url = {https://doi.org/10.1038/s41586-024-08193-3},\n}"
     },
     {
       "id": "microns_mm3",

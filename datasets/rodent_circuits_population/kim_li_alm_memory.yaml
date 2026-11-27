@@ -1,0 +1,54 @@
+id: kim_li_alm_memory
+name: "Long-Term Motor Memory Chronic ALM 2-Photon Imaging (Kim, Daie & Li 2024)"
+short_name: "ALM-Memory-2P"
+category: rodent_circuits_population
+species:
+  - mouse
+modalities:
+  - Two_Photon
+  - Behavior
+domains:
+  - motor_reaching
+  - working_memory
+  - decision_making
+year: 2024
+summary_en: "Months-long chronic 2-photon calcium imaging of mouse anterior lateral motor cortex (ALM) across learning, home-cage retention, and multi-task skill acquisition in tactile delayed-response tasks (Kim, Daie & Li, Nature 2024; DANDI:001188, 61.6 GB standardized NWB)."
+summary_zh: "小鼠前外侧运动皮层（ALM）跨数月慢性双光子钙成像长时程运动记忆基准（Kim, Daie & Li, Nature 2024；DANDI:001188，61.6 GB 标准化 NWB 格式），追踪同一视场（FOV）神经元群在延迟触觉抉择学习与数月记忆保持中的组合编码稳定性。"
+scale:
+  n_subjects: 27
+  hours_per_subject: 3.0
+  total_hours: 80.0
+  n_stimuli: 2
+  n_channels_or_voxels: "600–2,300 segmented L2/3 ALM ROIs per session (`ROI Response Series`) imaged across repeated FOVs (`FOV1`, `FOV2`) spanning 15–90+ days"
+  sampling_rate_or_tr: "6.0 Hz multi-plane 2-photon fluorescence (`starting_time.attrs['rate'] = 6.0`) + trial-resolved pole-in, go-cue, and directional lick outcomes"
+brain_regions:
+  - Mouse_Anterior_Lateral_Motor_Cortex_ALM_Layer2_3
+data_formats:
+  - NWB
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "DANDI"
+  accession_ids:
+    - "DANDI:001188"
+  urls:
+    homepage: "https://dandiarchive.org/dandiset/001188"
+    paper: "https://doi.org/10.1038/s41586-024-08193-3"
+  download_cli: "uvx dandi download DANDI:001188"
+modeling:
+  recommended_tasks:
+    - cross_day_decoder_degradation_and_manifold_alignment
+    - single_cell_turnover_vs_population_geometry_invariance
+    - motor_memory_consolidation_and_multi_task_interference
+  standard_splits: " Chronological session holdouts within the same FOV (`Day 0 -> Day +15 -> Day +83`) paired with within-session interleaved block split-half calibration (`40%` calibration prefix vs. `60%` held-out evaluation trials)."
+  noise_ceiling_or_repeat_structure: "Within-session interleaved trial block reliability on `GoodTrials` (`HitL | HitR | ErrL | ErrR`) subtracting pre-pole baseline (`[0.2 s, 1.2 s]`) from peri-cue delay/response fluorescence (`[CueTime - 0.8 s, CueTime + 1.2 s]`)."
+  key_pitfalls:
+    - "VARIABLE SEGMENTED ROI COUNTS ACROSS WEEKS (`N_t1 != N_t2`): Individual NWB sessions (`e.g., FOV1-2021-11-24` vs. `FOV1-2021-12-09` vs. `FOV1-2022-02-15`) store session-segmented `ROI Response Series` of differing widths (`688` to `2,291` ROIs); never assume column `j` is the same cell across files without explicit spatial mask matching or `O(r)` latent-manifold alignment!"
+    - "TRIAL QUALITY & OPTOGENETIC METADATA FILTERING: Always inspect `intervals/trials/GoodTrials` and `PhotostimulationType` before pooling trials so early-lick (`LickEarly`) or optogenetic perturbation conditions are separated from unperturbed choice dynamics."
+citations:
+  primary_bib_keys:
+    - kim2024combinatorial
+  related_bib_keys: []
+  primary_doi_or_arxiv: "10.1038/s41586-024-08193-3"
+card_path: "cards/rodent_circuits_population/kim_li_alm_memory.md"
+last_verified: "2026-11-27"
