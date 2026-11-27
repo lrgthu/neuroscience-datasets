@@ -43,8 +43,9 @@ modeling:
   standard_splits: " Chronological session holdouts within the same FOV (`Day 0 -> Day +15 -> Day +83`) paired with within-session interleaved block split-half calibration (`40%` calibration prefix vs. `60%` held-out evaluation trials)."
   noise_ceiling_or_repeat_structure: "Within-session interleaved trial block reliability on `GoodTrials` (`HitL | HitR | ErrL | ErrR`) subtracting pre-pole baseline (`[0.2 s, 1.2 s]`) from peri-cue delay/response fluorescence (`[CueTime - 0.8 s, CueTime + 1.2 s]`)."
   key_pitfalls:
+    - "CONCATENATED INTRA-TRIAL FRAMES WITH PAUSED ITIs (`frames per trial` vs. `start_time`): `processing/ophys/Fluorescence/ROI Response Series/data` (`rate = 6.0 Hz`) omits inter-trial acquisition pauses (`e.g., 14,521` frames = `2,420 s` vs. `stop_time[-1] = 3,044.8 s`). Never index `Fluorescence/data` via wall-clock `round((start_time - t0) * rate)`—instead compute exact trial start frames via `np.concatenate([[0], np.cumsum(fpt[:n_trials])])` where `fpt = acquisition/TwoPhotonSeries/frames per trial` (`5` planes stacked), apply `CueTime` intra-trial offsets, and subtract `0.7 * Neuropil`!"
     - "VARIABLE SEGMENTED ROI COUNTS ACROSS WEEKS (`N_t1 != N_t2`): Individual NWB sessions (`e.g., FOV1-2021-11-24` vs. `FOV1-2021-12-09` vs. `FOV1-2022-02-15`) store session-segmented `ROI Response Series` of differing widths (`688` to `2,291` ROIs); never assume column `j` is the same cell across files without explicit spatial mask matching or `O(r)` latent-manifold alignment!"
-    - "TRIAL QUALITY & OPTOGENETIC METADATA FILTERING: Always inspect `intervals/trials/GoodTrials` and `PhotostimulationType` before pooling trials so early-lick (`LickEarly`) or optogenetic perturbation conditions are separated from unperturbed choice dynamics."
+    - "TRIAL QUALITY & OPTOGENETIC METADATA FILTERING: Always inspect `intervals/trials/GoodTrials`, `LickEarly`, and `PhotostimulationType` before pooling trials so early-lick (`LickEarly`) or optogenetic perturbation conditions are separated from unperturbed choice dynamics."
 citations:
   primary_bib_keys:
     - kim2024combinatorial
