@@ -40,6 +40,7 @@ ALLOWED_MODALITIES: frozenset[str] = frozenset(
         "fMRI_4T",
         "MEG",
         "EEG",
+        "sEMG",
         "ECoG_iEEG",
         "sEEG",
         "Microwire_Single_Unit",
@@ -83,9 +84,7 @@ ALLOWED_DOMAINS: frozenset[str] = frozenset(
     }
 )
 
-ALLOWED_ACCESS_TIERS: frozenset[str] = frozenset(
-    {"open", "registered", "credentialed"}
-)
+ALLOWED_ACCESS_TIERS: frozenset[str] = frozenset({"open", "registered", "credentialed"})
 
 ALLOWED_FORMATS: frozenset[str] = frozenset(
     {

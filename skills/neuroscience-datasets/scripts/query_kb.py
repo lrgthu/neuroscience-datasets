@@ -29,6 +29,8 @@ REMOTE_CATALOG_URL = (
 
 SYNONYM_MAP: Mapping[str, tuple[str, ...]] = {
     "fmri": ("fmri", "fmri_7t", "fmri_3t", "fmri_4t"),
+    "emg": ("emg", "semg", "neuromuscular", "wrist"),
+    "semg": ("semg", "emg", "neuromuscular", "wrist"),
     "ieeg": ("ieeg", "ecog_ieeg", "seeg", "intracranial", "ecog"),
     "ecog": ("ecog", "ecog_ieeg", "intracranial"),
     "nhp": ("nhp", "macaque", "marmoset", "primate"),
@@ -384,7 +386,11 @@ def execute_search(
             continue
         ds_id = str(item.get("id", ""))
         scored.append(
-            {"score": round(score, 2), "dataset": item, "local_mirror": mirrors.get(ds_id)}
+            {
+                "score": round(score, 2),
+                "dataset": item,
+                "local_mirror": mirrors.get(ds_id),
+            }
         )
 
     scored.sort(
@@ -415,10 +421,8 @@ def _render_stats(
         f"- Source: `{source_label}`",
         f"- Total Verified Datasets: `{len(datasets)}` (Input SHA-256: `{str(catalog.get('input_sha256', ''))[:12]}...`)",
         f"- Configured Private Local Mirrors: `{len(mirrors)}`",
-        "- Categories: "
-        + ", ".join(f"`{k}` ({v})" for k, v in cats.most_common()),
-        "- Species: "
-        + ", ".join(f"`{k}` ({v})" for k, v in species.most_common()),
+        "- Categories: " + ", ".join(f"`{k}` ({v})" for k, v in cats.most_common()),
+        "- Species: " + ", ".join(f"`{k}` ({v})" for k, v in species.most_common()),
         "- Top Modalities: "
         + ", ".join(f"`{k}` ({v})" for k, v in mods.most_common(12)),
     ]

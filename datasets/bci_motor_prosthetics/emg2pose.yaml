@@ -1,0 +1,57 @@
+id: emg2pose
+name: "emg2pose: Large-Scale Multi-User Surface Electromyographic Hand Pose Benchmark"
+short_name: "emg2pose"
+category: bci_motor_prosthetics
+species:
+  - human
+modalities:
+  - sEMG
+  - Behavior
+domains:
+  - motor_reaching
+year: 2024
+summary_en: "Large-scale non-invasive wrist surface electromyography (sEMG) dataset (193 participants, 370 hours, 25,253 HDF5 recordings across 29 gesture and freestyle stages) paired with 2 kHz optical motion-capture 20-DoF hand joint kinematics."
+summary_zh: "Meta Reality Labs 开源的大规模非侵入式腕部高密度表面肌电（sEMG）与手部姿态基准（193 名被试、370 小时、29 类抓握与自由手势阶段共 25,253 段 HDF5 记录），精确同步 2 kHz 16 通道腕部肌电与 20 自由度光学动捕手部关节角。"
+scale:
+  n_subjects: 193
+  hours_per_subject: 1.92
+  total_hours: 370.0
+  n_stimuli: 29
+  n_channels_or_voxels: "16-channel circumferential wrist surface EMG (sEMG) array + 20-DoF UmeTrack hand joint angles"
+  sampling_rate_or_tr: "2,000 Hz time-aligned wrist sEMG and motion-capture hand kinematics"
+brain_regions:
+  - Human_Forearm_Neuromuscular_Periphery
+  - Spinal_Motor_Neuron_Pool_Readout
+data_formats:
+  - HDF5_MAT
+  - Parquet_CSV
+access:
+  tier: open
+  license: CC-BY-NC-SA-4.0
+  primary_portal: AWS_Open_Data
+  accession_ids:
+    - "S3:fb-ctrl-oss/emg2pose"
+  urls:
+    homepage: "https://github.com/facebookresearch/emg2pose"
+    dataset_tar: "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset.tar"
+    mini_tar: "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar"
+  download_cli: "curl -LO https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar"
+modeling:
+  recommended_tasks:
+    - continuous_20dof_hand_pose_decoding_and_velocity_tracking
+    - cross_session_and_cross_user_electrode_shift_calibration
+    - output_potent_vs_output_null_neuromuscular_quotient_plasticity
+  standard_splits: "Official three-axis generalization splits in metadata.csv (`train` / `val` / `test`): held-out `user` (unseen anatomy), held-out `stage` (unseen gesture repertoire), and joint `user_stage` out-of-distribution generalization."
+  noise_ceiling_or_repeat_structure: "Repeated ~60 s prompted gesture stages across multiple sessions per user with sub-millimeter optical motion-capture ground truth (evaluated via angular tracking MAE in degrees and fingertip landmark Euclidean error)."
+  key_pitfalls:
+    - "CIRCUMFERENTIAL BRACELET SHIFT & DONNING/DOFFING ROTATION: Across sessions, rigid circumferential slip (`~15-25 deg` = 1 electrode spacing) permutes channel columns without intrinsic motor reorganization—apply cyclic channel-shift alignment or rotation-equivariant spatial filters on brief calibration strips before claiming neuromuscular plasticity!"
+    - "COVARIATE & CO-CONTRACTION NON-STATIONARITY IN FREESTYLE STAGES: Unscripted `OneHandedFreeStyle` and `TwoHandedFreeStyle` stages sample non-stationary sub-regions of the 20-DoF pose manifold and varying antagonist muscle stiffness across minutes—use kinematic-matched or interleaved gesture bouts (`HandClawGraspFlicks`, `ShakaVulcanPeace`) for stationary negative controls AND block bootstrap (`~1-2 s` horizon) for autocorrelated 2 kHz streams!"
+    - "RESPECT THREE-AXIS OOD SPLITS: Never leak recordings from `held_out_user == True` or `held_out_stage == True` into representation pretraining when reporting zero-shot `user` or `user_stage` generalization."
+citations:
+  primary_bib_keys:
+    - salter2024emg2pose
+  related_bib_keys:
+    - sivakumar2024emg2qwerty
+  primary_doi_or_arxiv: "10.52202/079017-1770"
+card_path: "cards/bci_motor_prosthetics/emg2pose.md"
+last_verified: "2026-11-27"
