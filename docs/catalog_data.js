@@ -2,7 +2,7 @@
 window.NEURO_CATALOG = {
   "schema_version": "1.0.0",
   "dataset_count": 116,
-  "input_sha256": "23b5e0e1152a2500e56dec6e9942446253fb66100c8c2abf1e72c83f7754dfc0",
+  "input_sha256": "368c79c109b778bcd247f8ce9e7ee5ccc394b5bd9e1001a1aed976cdb2fa03aa",
   "datasets": [
     {
       "id": "chang_speech_avatar_ecog",
@@ -1447,7 +1447,7 @@ window.NEURO_CATALOG = {
       "summary_zh": "迄今单被试采样最深的无创语音脑磁图（MEG）基准：从 LibriBrain（单被试 >50 小时）扩展至 LibriBrain100（总计 >100 小时：核心被试 ~80 小时深度采集 + 32 名多被试迁移队列），使用 306 通道全头 MEG 连续收听《福尔摩斯探案集》有声书。",
       "scale": {
         "n_subjects": 33,
-        "hours_per_subject": 52.0,
+        "hours_per_subject": 3.1,
         "total_hours": 102.0,
         "n_stimuli": 7,
         "n_channels_or_voxels": "306-channel MEGIN/Elekta Triux Neo whole-head MEG (102 magnetometers + 204 planar gradiometers)",
@@ -1491,7 +1491,8 @@ window.NEURO_CATALOG = {
         "key_pitfalls": [
           "CROSS-SESSION HEAD POSITION DRIFT OVER 50-100 HOURS: Across dozens of separate scanning days, head placement inside the rigid 306-sensor MEG helmet varies—always apply Signal Space Separation (`MaxFilter` `SSS/tSSS` head-position standardization to a reference run) before pooling sessions!",
           "Overlapping phoneme/word windows (`[-0.2, +0.8 s]`): NEVER shuffle individual phoneme epochs randomly across train/val/test—strictly use the official chapter/session splits in the `pnpl` library!",
-          "Single-narrator acousticprosodic specialization: Most deep hours come from a primary LibriVox *Sherlock Holmes* reader—test out-of-speaker generalization before claiming speaker-invariant semantic decoding."
+          "Single-narrator acousticprosodic specialization: Most deep hours come from a primary LibriVox *Sherlock Holmes* reader—test out-of-speaker generalization before claiming speaker-invariant semantic decoding.",
+          "ASYMMETRIC COHORT DEPTH (NOT 33 x 52 H!): LibriBrain100 totals ~102 hours across 1 ultra-deep primary participant (~52-80 h) plus 32 short-recording transfer participants (~0.5-1 h each)—never compute group-level statistical power assuming 33 equally deep within-subject datasets!"
         ]
       },
       "citations": {
