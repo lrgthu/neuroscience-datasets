@@ -1,0 +1,64 @@
+id: omni_ieeg
+name: "Omni-iEEG (302-Patient Multi-Center Pre-Surgical ECoG/sEEG & 36K HFO Benchmark)"
+short_name: "Omni-iEEG"
+category: bci_motor_prosthetics
+species:
+  - human
+modalities:
+  - ECoG_iEEG
+  - sEEG
+  - Behavior
+domains:
+  - clinical_lifespan
+  - decision_making
+year: 2026
+summary_en: "Multi-center clinical intracranial EEG (ECoG & sEEG) foundation dataset and benchmark (ICLR 2026; N=302 drug-resistant epilepsy patients, 178 hours across 4 OpenNeuro-derived cohorts / 8 centers, CC0) harmonizing seizure onset zones, surgical resection masks, post-operative seizure-freedom outcomes (215 surgeries, 155 seizure-free), and 36,177 epileptologist-validated HFO / spkHFO / artifact events."
+summary_zh: "大规模多中心临床术前颅内脑电（ECoG + sEEG）数据集与癫痫生物标志物基准（ICLR 2026，CC0）：整合 8 家临床中心 302 名难治性癫痫患者共 178 小时高采样率记录，统一标注致痫区（SOZ）、手术切除通道、术后无发作结局（215 例切除手术、155 例无发作）以及 36,177 个专家复核的高频振荡（HFO / spkHFO / 伪迹）事件。"
+scale:
+  n_subjects: 302
+  hours_per_subject: 0.59
+  total_hours: 178.0
+  n_stimuli: 36177
+  n_channels_or_voxels: "Multi-contact subdural ECoG grids/strips & stereotactic sEEG depth electrodes with normal/pathological/resected & anatomical channel labels"
+  sampling_rate_or_tr: "Source-native high-resolution iEEG (harmonized to 1,000 Hz for standard benchmark HFO & ictal/interictal modeling)"
+brain_regions:
+  - Temporal_Lobe_Hippocampus_Amygdala
+  - Frontal_Parietal_Occipital_Neocortex
+  - Seizure_Onset_and_Resection_Zones
+data_formats:
+  - BIDS
+  - Parquet_CSV
+  - BrainVision_EDF
+access:
+  tier: open
+  license: CC0-1.0
+  primary_portal: "Hugging Face"
+  accession_ids:
+    - "HuggingFace:Omni-iEEG/Omni-iEEG"
+  urls:
+    homepage: "https://omni-ieeg.github.io/omni-ieeg/"
+    huggingface: "https://huggingface.co/datasets/Omni-iEEG/Omni-iEEG"
+    code: "https://github.com/Omni-iEEG/Omni-iEEG"
+    paper: "https://arxiv.org/abs/2602.16072"
+    openreview: "https://openreview.net/forum?id=rv9lQpY5cG"
+  download_cli: "uvx --from huggingface_hub hf download Omni-iEEG/Omni-iEEG derivatives/datasplit/final_split.csv derivatives/datasplit/anatomical_mapping.csv --repo-type dataset"
+modeling:
+  recommended_tasks:
+    - pathological_spkhfo_vs_physiological_hfo_and_artifact_classification
+    - epileptogenic_and_seizure_onset_zone_channel_localization
+    - post_surgical_seizure_freedom_outcome_prediction
+    - long_context_intracranial_foundation_model_transfer
+  standard_splits: "Official patient-disjoint `Training` (`186` total / `152` selected patients across `OpeniEEG`, `Zurich`, `HUP`, `SourceSink`) and `Testing` (`116` total / `103` selected patients) splits in `derivatives/datasplit/final_split.csv`, plus `49`-patient (`29` train / `20` test) `36,177`-event HFO benchmark."
+  noise_ceiling_or_repeat_structure: "Board-certified epileptologist consensus labels distinguishing `9,288` artifacts, `26,889` real HFOs, and `19,180` pathological spike-coupled HFOs (`spkHFO`), anchored against gold-standard post-resection Engel/ILAE seizure-freedom outcomes (`155` seizure-free vs. `60` non-free)."
+  key_pitfalls:
+    - "SOZ LABELS != TRUE EPILEPTOGENIC ZONE IN NON-SEIZURE-FREE PATIENTS: In the `60` surgical patients who did NOT achieve post-operative seizure freedom, clinically annotated SOZ/resected channels failed to capture the full epileptogenic network! Always stratify or restrict channel-localization ground truth to **`Seizure-Free` (`N=155`) resected patients** rather than treating all clinician SOZ tags as infallible ground truth!"
+    - "STRICT PATIENT- & CENTER-LEVEL SPLIT HYGIENE: Never split windows or channels from the same patient across train and test (`final_split.csv` enforces patient disjointness), and report per-cohort (`OpeniEEG`, `Zurich`, `HUP`, `SourceSink`) macro metrics because amplifier bandwidths, electrode impedances, and clip durations (`1–120 min`) differ sharply across centers!"
+    - "NYQUIST FLOOR FOR FAST RIPPLES (`250–500 Hz`): Benchmark preprocessing standardizes recordings to `1,000 Hz` (`500 Hz` Nyquist)—apply zero-phase anti-aliasing filters before downsampling native `>=2,000 Hz` recordings and verify source sampling-rate metadata before analyzing fast-ripple (`250–500 Hz`) biomarkers."
+citations:
+  primary_bib_keys:
+    - duan2026omniieeg
+  related_bib_keys:
+    - markiewicz2021the
+  primary_doi_or_arxiv: "arXiv:2602.16072"
+card_path: "cards/bci_motor_prosthetics/omni_ieeg.md"
+last_verified: "2026-12-16"

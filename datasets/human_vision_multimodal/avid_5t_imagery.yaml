@@ -1,0 +1,67 @@
+id: avid_5t_imagery
+name: "AVID (5.0T fMRI Auditory-Induced Visual Mental Imagery Decoding Benchmark)"
+short_name: "AVID-5T"
+category: human_vision_multimodal
+species:
+  - human
+modalities:
+  - fMRI_5T
+  - Structural_MRI
+  - Behavior
+domains:
+  - mental_imagery
+  - natural_speech
+  - multimodal
+year: 2026
+summary_en: "First dedicated training-scale ultra-high-field 5.0T fMRI benchmark for eyes-closed auditory-induced visual mental imagery (N=9 participants, 66.7 task hours, 1,200 spoken Mandarin descriptions × 2 repeats = 20,000 trials), eliminating prior-visual-exposure confounds across scene-level Complex (800 stimuli) and attribute-controlled Simple (400 stimuli) splits."
+summary_zh: "首个训练级规模的 5.0T 超高场听觉诱发视觉心理想象（VMI）fMRI 数据集与基准（NeurIPS 2026 D&B，CC-BY-4.0）：9 名被试闭眼听中文语音描述在脑海中构建画面（共 66.7 小时、1,200 条刺激、20,000 个试次），彻底消除传统先看图再回忆范式的视觉残留混杂，包含复杂自然场景（800 条）与精细属性受控（400 条）两大子集。"
+scale:
+  n_subjects: 9
+  hours_per_subject: 7.41
+  total_hours: 66.7
+  n_stimuli: 1200
+  n_channels_or_voxels: "5.0 Tesla whole-brain high-field fMRI (FreeSurfer + FSL + GLMsingle single-trial beta estimates & visual/language ROI masks)"
+  sampling_rate_or_tr: "5T fMRI trial-wise GLMsingle beta responses across 20,000 imagery trials (14,400 Complex + 5,600 Simple)"
+brain_regions:
+  - V1
+  - V2
+  - V3
+  - hV4
+  - Ventral_Temporal_Cortex
+  - Language_Temporal_Parietal_Network
+  - Whole-Brain
+data_formats:
+  - BIDS
+  - NIfTI
+  - HDF5_MAT
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "Science Data Bank (ScienceDB)"
+  accession_ids:
+    - "ScienceDB:10.57760/sciencedb.33666"
+  urls:
+    homepage: "https://doi.org/10.57760/sciencedb.33666"
+    code: "https://github.com/lishurui0612/AVID-benchmark"
+    paper: "https://arxiv.org/abs/2611.02593"
+  download_cli: "git clone https://github.com/lishurui0612/AVID-benchmark.git  # full CC-BY-4.0 BIDS/betas archive at https://doi.org/10.57760/sciencedb.33666"
+modeling:
+  recommended_tasks:
+    - sensory_free_visual_mental_imagery_reconstruction
+    - attribute_disentangled_imagery_decoding_color_position_identity
+    - auditory_language_to_visual_cortex_top_down_generation
+  standard_splits: "Two complementary regimes with official train/test splits: (1) **Complex Split** (`N=9`, `800` COCO-CN spoken scene descriptions, `14,400` trials, `48.0 h`, `2` repeats) evaluated separately on source-image consistency (`PixCorr`, `SSIM`, `CLIP-I`) vs. spoken-description semantic alignment (`CLIP-T`, `SigLIP`, `AltCLIP`, `TIFA`); (2) **Simple Split** (`N=7` subset, `400` controlled attribute descriptions, `5,600` trials, `18.7 h`, `2` repeats) evaluated on analytical-chance-calibrated `Color` (`25.76%` chance), `Position` (`20.00%`), and `Visual identity` (`1.05%`)."
+  noise_ceiling_or_repeat_structure: "2 repetitions per spoken stimulus (`20,000` total trials) estimated via `GLMsingle`, plus analytical uniform-choice floors for attribute classification."
+  key_pitfalls:
+    - "AUDITORY SEMANTIC LEAKAGE INTO 'VISUAL IMAGERY' SCORES: Because imagery is elicited by spoken Mandarin descriptions during fMRI acquisition, whole-brain decoders that include auditory/language cortex (`STG`/`MTG`/`IFG`) can reconstruct scenes directly from **auditory speech semantics** (`CLIP-T` / `TIFA`) without decoding endogenous early/ventral visual imagery! Always report **ROI-restricted visual-cortex-only (`V1–V4` / `VTC`)** decoders separately from whole-brain readouts!"
+    - "OPEN-ENDED IMAGERY AMBIGUITY vs. SOURCE-IMAGE PIXEL METRICS (`PixCorr ≈ 0.00–0.05`): Unlike visual perception (`NSD`), two people hearing the same caption construct spatially different mental layouts (`PixCorr` is near zero on the Simple split even when `SSIM`/`TIFA` succeed)—evaluate semantic & attribute fidelity (`TIFA`, `SigLIP`, class-balanced attribute accuracy against analytical chance) rather than over-interpreting pixel-level `PixCorr`!"
+    - "SUB-COHORT SIZE DIFFERENCE (`N=9` Complex vs. `N=7` Simple): All `9` participants completed the `800`-stimulus Complex split, whereas `7` participants completed the `400`-stimulus Simple split—do not assume balanced `9 × 1,200` matrices without checking per-split participant masks."
+citations:
+  primary_bib_keys:
+    - shen2026avid
+  related_bib_keys:
+    - kneeland2025nsdimagery
+    - li2026csd
+  primary_doi_or_arxiv: "arXiv:2611.02593"
+card_path: "cards/human_vision_multimodal/avid_5t_imagery.md"
+last_verified: "2026-12-16"

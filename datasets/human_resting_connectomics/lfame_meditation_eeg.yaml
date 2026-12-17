@@ -1,0 +1,58 @@
+id: lfame_meditation_eeg
+name: "L-FAME (74-Subject 6-Week Longitudinal Focused Attention Meditation 64-Ch EEG Benchmark)"
+short_name: "L-FAME"
+category: human_resting_connectomics
+species:
+  - human
+modalities:
+  - EEG
+  - Behavior
+domains:
+  - resting_state
+  - clinical_lifespan
+  - affective_emotion
+year: 2026
+summary_en: "Randomized 3-arm longitudinal 64-channel EEG dataset and benchmark (NeurIPS 2026; N=74 baseline healthy young adults, N=44 completing pre- and post-6-week training recordings + psychological assessments) comparing Breath Focus, SA-TA-NA-MA, and Hare Krishna focused-attention meditation across state decoding, technique classification, and multi-week cross-session adaptation."
+summary_zh: "随机三臂纵向专注冥想 64 通道脑电数据集与跨期适应基准（NeurIPS 2026）：74 名基线健康受试者随机分配至呼吸专注（Breath Focus）与两种音声冥想（SA-TA-NA-MA、Hare Krishna），其中 44 人完成 6 周训练前后配对 EEG 与心理量表，提供状态解码、冥想流派细分与跨 6 周长程非平稳迁移三大标准任务。"
+scale:
+  n_subjects: 74
+  hours_per_subject: 1.0
+  total_hours: 60.0
+  n_stimuli: 3
+  n_channels_or_voxels: "64-channel scalp EEG + longitudinal pre/post psychological assessment batteries"
+  sampling_rate_or_tr: "High-resolution 64-channel continuous resting & focused-attention meditation EEG across pre- and post-6-week sessions"
+brain_regions:
+  - Default_Mode_and_Fronto_Midline_Theta_Alpha_Scalp_EEG
+data_formats:
+  - BIDS
+  - Parquet_CSV
+  - BrainVision_EDF
+access:
+  tier: open
+  license: CC-BY-NC-4.0
+  primary_portal: "Hugging Face"
+  accession_ids:
+    - "HuggingFace:L-FAME-Dataset-Benchmark/L-FAME"
+  urls:
+    homepage: "https://huggingface.co/datasets/L-FAME-Dataset-Benchmark/L-FAME"
+    paper: "https://arxiv.org/abs/2605.22893"
+  download_cli: "uvx --from huggingface_hub hf download L-FAME-Dataset-Benchmark/L-FAME --repo-type dataset"
+modeling:
+  recommended_tasks:
+    - resting_vs_meditation_cognitive_state_decoding
+    - multi_week_longitudinal_eeg_domain_adaptation
+    - mantra_vs_breath_focus_spectral_and_connectivity_comparison
+  standard_splits: "Three standardized benchmark tracks: (1) resting vs. meditation state decoding, (2) 3-way technique classification (`Breath Focus`, `SA-TA-NA-MA`, `Hare Krishna`), and (3) **Pre-to-Post 6-Week Cross-Session Generalization** on the `N = 44` longitudinal completers (with subject-disjoint cross-subject folds)."
+  noise_ceiling_or_repeat_structure: "Pre- vs. post-6-week longitudinal within-subject pairs (`N = 44`) + baseline randomized 3-group cohort (`N = 74`, ages `18–32`)."
+  key_pitfalls:
+    - "WITHIN-SESSION WINDOW LEAKAGE IN CONTINUOUS REST/MEDITATION EEG: Splitting contiguous sliding windows from the same recording session randomly across train and test yields `>95%` spurious accuracy from slow impedance/tonic-alpha fingerprints—always split **strictly across subjects** or **across the 6-week Pre -> Post session boundary**!"
+    - "SUBVOCAL / RESPIRATORY & CRANIAL EMG ARTIFACTS IN MANTRA vs. BREATH GROUPS: Mantra techniques (`SA-TA-NA-MA`, `Hare Krishna`) vs. `Breath Focus` can differ subtly in jaw/tongue micro-EMG (`>30 Hz`) or respiratory rate (`0.1–0.3 Hz`)—inspect narrowband cortical theta/alpha (`4–13 Hz`) topography and spatial Laplacian / ICA components before attributing high-gamma (`>40 Hz`) classification gains to cortical oscillations!"
+    - "ATTRITION BIAS (`74` Baseline -> `44` Post-Intervention) & `CC-BY-NC-4.0` LICENSE: Check baseline demographic/EEG balance between the `44` longitudinal completers and `30` dropouts, and respect `CC-BY-NC-4.0` non-commercial restrictions."
+citations:
+  primary_bib_keys:
+    - li2026lfame
+  related_bib_keys:
+    - babayan2019lemon
+  primary_doi_or_arxiv: "arXiv:2605.22893"
+card_path: "cards/human_resting_connectomics/lfame_meditation_eeg.md"
+last_verified: "2026-12-16"

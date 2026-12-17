@@ -76,7 +76,7 @@ def test_openreview_reference_link_formatting() -> None:
 
 def test_live_repository_catalog_integrity_and_sync() -> None:
     catalog = loader.load_repository_catalog(REPO_ROOT)
-    assert len(catalog.records) >= 113
+    assert len(catalog.records) >= 128
     assert len({r.category for r in catalog.records}) == 7
     seen_ids = {r.id for r in catalog.records}
     assert {
@@ -84,6 +84,10 @@ def test_live_repository_catalog_integrity_and_sync() -> None:
         "nsd_synthetic",
         "nsd_imagery",
         "alljoined_eeg",
+        "laion_7t_fmri",
+        "avs_meg_nsd",
+        "avid_5t_imagery",
+        "csd_caption_scene",
         "things_data",
         "things_eeg1",
         "cneuromod_things",
@@ -94,6 +98,17 @@ def test_live_repository_catalog_integrity_and_sync() -> None:
         "had",
         "open_fmind",
         "readyneuro",
+        "eegdash_corpus",
+        "neurosync_eeg_fmri",
+        "nest_eeg_to_fmri",
+        "lfame_meditation_eeg",
+        "cephalonauts_one",
+        "omni_ieeg",
+        "emg2pose",
+        "emg2qwerty",
+        "kim_li_alm_memory",
+        "du_stringer_minimodel_v1",
+        "banc_cns_connectome",
         "uk_biobank_brain",
         "hcp_ya",
         "hcp_lifespan",

@@ -23,7 +23,7 @@ Every `datasets/<category>/<id>.yaml` file must strictly use allowed tokens (or 
 - **`species`** (`>=1` list):
   `human` | `macaque` | `mouse` | `rat` | `marmoset` | `zebrafish` | `drosophila` | `celegans`
 - **`modalities`** (`>=1` list):
-  `fMRI_7T` | `fMRI_3T` | `fMRI_4T` | `MEG` | `EEG` | `ECoG_iEEG` | `sEEG` | `Microwire_Single_Unit` | `Utah_Array` | `Silicon_Probe` | `Neuropixels` | `Two_Photon` | `Widefield_Calcium` | `Light_Sheet` | `Eye_Tracking` | `Behavior` | `Diffusion_MRI` | `Structural_MRI` | `EM_Connectomics`
+  `fMRI_7T` | `fMRI_5T` | `fMRI_3T` | `fMRI_4T` | `MEG` | `EEG` | `sEMG` | `ECoG_iEEG` | `sEEG` | `Microwire_Single_Unit` | `Utah_Array` | `Silicon_Probe` | `Neuropixels` | `Two_Photon` | `Widefield_Calcium` | `Light_Sheet` | `Eye_Tracking` | `Behavior` | `Diffusion_MRI` | `Structural_MRI` | `EM_Connectomics`
 - **`domains`** (`>=1` list):
   `natural_images` | `natural_movies` | `natural_speech` | `reading` | `multilingual` | `object_recognition` | `motor_reaching` | `speech_bci` | `decision_making` | `spatial_navigation` | `working_memory` | `mental_imagery` | `affective_emotion` | `multimodal` | `resting_state` | `videogames` | `synthetic_ood` | `retinotopy` | `clinical_lifespan` | `connectomics` | `behavioral_similarity`
 - **`access.tier`**:

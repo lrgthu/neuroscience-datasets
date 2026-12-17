@@ -1,0 +1,70 @@
+id: neurosync_eeg_fmri
+name: "NeuroSync-Bench (163-Subject Simultaneous EEG-fMRI Leakage-Aware Benchmark)"
+short_name: "NeuroSync-Bench"
+category: human_resting_connectomics
+species:
+  - human
+modalities:
+  - EEG
+  - fMRI_3T
+  - Structural_MRI
+domains:
+  - resting_state
+  - multimodal
+  - decision_making
+  - speech_bci
+year: 2026
+summary_en: "Source-aware harmonization pipeline across 16 public OpenNeuro EEG-fMRI studies and a leakage-aware benchmark over 8 simultaneous datasets (N=163 subjects, 1,024 runs, 178.8 hours across 5 brain atlases), evaluating bidirectional same-run EEG↔fMRI segment retrieval with HRF-lag alignment and explicit nuisance/shortcut bounds."
+summary_zh: "面向同步脑电-功能磁共振（Simultaneous EEG-fMRI）跨模态表征学习的防捷径泄漏基准（2026）：统一整合 16 个 OpenNeuro 公开库并精选 8 个真同步采集数据集（163 名被试、1,024 个 run、178.8 小时、5 套脑图谱），通过同 run 非重叠窗口检索与血流动力学延迟对齐严格剥离被试/扫描仪身份捷径。"
+scale:
+  n_subjects: 163
+  hours_per_subject: 1.10
+  total_hours: 178.8
+  n_stimuli: 8
+  n_channels_or_voxels: "Scanner-artifact-cleaned scalp EEG paired with fMRIPrep BOLD time series extracted across 5 cortical/subcortical parcellation atlases"
+  sampling_rate_or_tr: "Simultaneous in-scanner EEG aligned via per-volume TTL/marker clocks to BOLD fMRI (TR = 1.28–2.10 s across ds002158/2336/2725/2739/3768/6033/6040/7216)"
+brain_regions:
+  - Whole-Brain_5_Atlases
+  - Whole-Scalp_In_Scanner_EEG
+data_formats:
+  - BIDS
+  - NIfTI
+  - BrainVision_EDF
+  - Parquet_CSV
+access:
+  tier: open
+  license: "Source-inherited OpenNeuro CC0 / CC-BY licenses across the 8 simultaneous benchmark accessions"
+  primary_portal: "OpenNeuro"
+  accession_ids:
+    - "OpenNeuro:ds002158"
+    - "OpenNeuro:ds002336"
+    - "OpenNeuro:ds002725"
+    - "OpenNeuro:ds002739"
+    - "OpenNeuro:ds003768"
+    - "OpenNeuro:ds006033"
+    - "OpenNeuro:ds006040"
+    - "OpenNeuro:ds007216"
+  urls:
+    homepage: "https://arxiv.org/abs/2612.10634"
+    paper: "https://arxiv.org/abs/2612.10634"
+  download_cli: "datalad install https://github.com/OpenNeuroDatasets/ds003768.git && datalad install https://github.com/OpenNeuroDatasets/ds006040.git && datalad install https://github.com/OpenNeuroDatasets/ds007216.git"
+modeling:
+  recommended_tasks:
+    - bidirectional_same_run_simultaneous_eeg_fmri_retrieval
+    - hemodynamic_delay_coupled_cross_modal_pretraining
+    - nuisance_motion_and_arousal_shortcut_auditing
+  standard_splits: "Subject-wise 5-fold cross-validation (`163` subjects, separate validation fold for model selection, `95%` subject-cluster bootstrap CIs); retrieval queries (`W = 30 s` EEG paired with `L = 6 s` HRF-lagged fMRI) rank `K = 8` non-overlapping candidates drawn strictly from the **same run** outside a `W + 20 s` exclusion zone."
+  noise_ceiling_or_repeat_structure: "Analytical chance floor (`AUROC = 0.500`, `R@1 = 0.125` for `K = 8`) paired with a **3-feature nuisance summary baseline** (`AUROC = 0.585` from shared head motion / global arousal alone!) and `L = 30 s` out-of-range lag control."
+  key_pitfalls:
+    - "IN-BATCH CROSS-RUN NEGATIVES LEAK SUBJECT & SCANNER IDENTITY (`AUROC` Collapse): Contrastive EEG-fMRI models trained or scored with standard random in-batch negatives achieve inflated cross-run scores by matching subject/scanner/session fingerprints, yet **collapse to `0.54–0.56` AUROC** on true temporal correspondence! Always restrict retrieval negatives to the **same run** with a `W + 20 s` temporal exclusion zone!"
+    - "SHARED HEAD-MOTION & AROUSAL NUISANCE FLOOR (`0.585` AUROC): Head micromovements in the static B0 field simultaneously induce ballistocardiogram/motion voltages in EEG and spin-history artifacts in BOLD (`3` nuisance scalars alone reach `0.585` AUROC vs. `0.62–0.63` for full dual encoders!)—always benchmark against the 3-feature nuisance baseline and verify an HRF lag peak at `L = 4–6 s`!"
+    - "NEVER DOUBLE-CLEAN PRE-CLEANED OPENNEURO EEG & CHECK VOLUME CLOCK PROVENANCE: Re-running gradient/BCG template subtraction on already artifact-cleaned OpenNeuro accessions distorts neural bandpower, and `ds002739` uses a stimulus clock (`S`) rather than per-volume scanner TTL markers (`M`/`T`)."
+citations:
+  primary_bib_keys:
+    - kim2026neurosync
+  related_bib_keys:
+    - cong2026nest
+    - barbano2026openfmind
+  primary_doi_or_arxiv: "arXiv:2612.10634"
+card_path: "cards/human_resting_connectomics/neurosync_eeg_fmri.md"
+last_verified: "2026-12-16"

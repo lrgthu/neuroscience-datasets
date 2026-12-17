@@ -1,0 +1,60 @@
+id: du_stringer_minimodel_v1
+name: "Stringer & Pachitariu Mouse V1 High-Throughput Natural-Image jGCaMP8s 2P Dataset (Minimodel)"
+short_name: "Stringer-Minimodel"
+category: rodent_circuits_population
+species:
+  - mouse
+modalities:
+  - Two_Photon
+  - Eye_Tracking
+  - Behavior
+domains:
+  - natural_images
+  - object_recognition
+  - retinotopy
+year: 2025
+summary_en: "High-speed jGCaMP8s two-photon calcium imaging dataset from mouse V1 (N=6 mice, 29,608 total excitatory neurons / 14,504 high-SNR neurons) responding to 32,440–52,868 rapid 7.5 Hz naturalistic & texture image presentations per mouse (including 500 10-repeat test images and paired retinotopy), enabling >70% FEVE single-neuron minimodels and mouse image decoding."
+summary_zh: "Stringer 与 Pachitariu 团队发布的高通量超快 jGCaMP8s 小鼠 V1 双光子钙成像数据集（Nature Communications 2025）：在 6 只小鼠共 29,608 个兴奋性神经元（14,504 个高信噪比神经元）上以 7.5 Hz 高速呈现每鼠 3.2–5.3 万张自然与纹理图像（含 500 张×10 次重复测试图与视网膜拓扑），可解释方差（FEVE）突破 70%。"
+scale:
+  n_subjects: 6
+  hours_per_subject: 2.5
+  total_hours: 15.0
+  n_stimuli: 52868
+  n_channels_or_voxels: "29,608 excitatory V1 neurons across 6 TetO-jGCaMP8s × Camk2a-tTA mice (~4,900 neurons/mouse; 14,504 FEVE-filtered neurons)"
+  sampling_rate_or_tr: "Multi-plane 2-photon jGCaMP8s imaging during rapid 7.5 Hz image presentation (66.7 ms ON + 66.7 ms gray screen ISI)"
+brain_regions:
+  - VISp_Mouse_V1
+data_formats:
+  - Zarr_NPZ
+  - HDF5_MAT
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "Janelia Figshare"
+  accession_ids:
+    - "Figshare:10.25378/janelia.28797638.v2"
+  urls:
+    homepage: "https://doi.org/10.25378/janelia.28797638.v2"
+    paper: "https://doi.org/10.1038/s41467-025-61171-9"
+  download_cli: "curl -sSL https://api.figshare.com/v2/articles/28797638 | python3 -m json.tool  # list direct download URLs for all jGCaMP8s mouse V1 arrays"
+modeling:
+  recommended_tasks:
+    - interpretable_single_neuron_2layer_minimodel_system_identification
+    - mouse_v1_natural_image_reconstruction_and_texture_invariance
+    - rapid_7pt5hz_jcamp8s_temporal_deconvolution_benchmarking
+  standard_splits: "Official per-mouse splits: `90%` train / `10%` validation across the `32,440–52,868` single-trial natural/texture training presentations, evaluated strictly on the **`500` held-out test images (`10` repeats each)** using fraction of explainable variance explained (`FEVE`), plus a `16`-category × `350`-image texture benchmark in `4/6` mice."
+  noise_ceiling_or_repeat_structure: "`10` repetitions on each of the `500` held-out test images yield unbiased trial-to-trial noise variance subtraction for `FEVE` (`>70%` achieved by compact 2-layer per-neuron `minimodels` across `N = 14,504` reliable neurons)."
+  key_pitfalls:
+    - "HORIZONTALLY FLIPPED IMAGE TWINS IN STIMULUS POOL: Some stimuli in the `32,440–52,868` natural/texture pool are **horizontal mirror flips** of other images! When constructing custom splits or zero-shot image reconstruction benchmarks, group original and horizontally flipped twins into the same fold so mirror copies never leak between train and test!"
+    - "RAPID `7.5 Hz` (`133.3 ms` SOA) `jGCaMP8s` OVERLAP: Even with fast `jGCaMP8s` kinetics (far faster than `GCaMP6s` in `Stringer-10k`), `66.7 ms` ON / `66.7 ms` ISI presentations overlap across consecutive frames—use deconvolved spike estimates and account for preceding-stimulus history!"
+    - "UNNORMALIZED FLUORESCENCE SCALE ACROSS RECORDINGS: Released response scales differ from z-scored `Sensorium-2022` conventions (`NeuroPlato` notes `Du25` responses are unnormalized)—apply per-neuron training-split mean/SD standardization before cross-dataset joint pretraining."
+citations:
+  primary_bib_keys:
+    - du2025minimodel
+  related_bib_keys:
+    - stringer2019highdim
+    - turishcheva2024retrospective
+    - li2026neuroplato
+  primary_doi_or_arxiv: "10.1038/s41467-025-61171-9"
+card_path: "cards/rodent_circuits_population/du_stringer_minimodel_v1.md"
+last_verified: "2026-12-16"

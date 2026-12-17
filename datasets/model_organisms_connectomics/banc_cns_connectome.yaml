@@ -1,0 +1,63 @@
+id: banc_cns_connectome
+name: "BANC (Brain-and-Nerve-Cord Unified Adult Drosophila CNS Synaptic Connectome)"
+short_name: "BANC-CNS"
+category: model_organisms_connectomics
+species:
+  - drosophila
+modalities:
+  - EM_Connectomics
+domains:
+  - connectomics
+  - motor_reaching
+  - decision_making
+  - spatial_navigation
+year: 2026
+summary_en: "First unified synapse-resolution whole-CNS electron-microscopy connectome of an adult limbed animal (Nature 2026; ~160,000 neurons and ~10^8 synapses spanning brain, cervical neck connective, and ventral nerve cord together in one female Drosophila melanogaster), linking sensory organs, central brain circuits, descending/ascending pathways, leg/wing motor pools, and visceral effectors."
+summary_zh: "全球首个有肢成年动物完整中枢神经系统（全脑 + 颈神经索 + 腹神经索一体成形）突触级电镜连接组（Nature 2026）：在同一只成年雌性果蝇中完整重建约 16 万个神经元与 1 亿（10^8）个突触，首次打通感觉输入、全脑环路、上行/下行投射与肢体/翅膀运动神经元及内脏控制闭环。"
+scale:
+  n_subjects: 1
+  hours_per_subject: null
+  total_hours: null
+  n_stimuli: null
+  n_channels_or_voxels: "~160,000 proofread CNS neurons & ~10^8 chemical synapses across unified brain + neck connective + ventral nerve cord (GridTape TEM volume)"
+  sampling_rate_or_tr: "Nanoscale serial-section transmission electron microscopy (static whole-CNS structural wiring diagram + cell-type/neurotransmitter annotations)"
+brain_regions:
+  - Whole_Adult_Drosophila_Brain
+  - Cervical_Neck_Connective_Descending_Ascending
+  - Ventral_Nerve_Cord_Leg_Wing_Haltere_Neuropils
+  - Visceral_and_Peripheral_Motor_Sensory_Interfaces
+data_formats:
+  - Parquet_CSV
+  - Zarr_NPZ
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "Harvard Dataverse / FlyWire Codex / BossDB"
+  accession_ids:
+    - "Dataverse:10.7910/DVN/8TFGGB"
+  urls:
+    homepage: "https://codex.flywire.ai/?dataset=banc"
+    dataverse: "https://doi.org/10.7910/DVN/8TFGGB"
+    code: "https://github.com/flyconnectome/bancr"
+    paper: "https://doi.org/10.1038/s41586-026-10735-w"
+  download_cli: "curl -sSL 'https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/8TFGGB' | python3 -m json.tool"
+modeling:
+  recommended_tasks:
+    - whole_cns_sensorimotor_connectome_constrained_rnn_simulation
+    - ascending_descending_brain_cord_loop_controllability_analysis
+    - cross_individual_stereotypy_alignment_banc_vs_fafb_flywire_and_manc
+  standard_splits: "Structural-to-functional generalization across bilateral left/right homologous subcircuits, cross-dataset cell-type isomorphism (`BANC` female whole-CNS vs. `FlyWire FAFB v783` female brain vs. `MANC` male ventral nerve cord), and held-out optogenetic/2-photon functional perturbation benchmarks."
+  noise_ceiling_or_repeat_structure: "Within-animal bilateral L/R hemisphere & neuromere symmetry plus cross-specimen edge-weight reproducibility against `FlyWire` (`~139k` brain neurons) and `MANC` (`~23k` VNC neurons)."
+  key_pitfalls:
+    - "WHY `BANC` SUPERSEDES STITCHED `FAFB + MANC` FOR SENSORIMOTOR LOOPS: Previously, researchers had to heuristically match descending/ascending neck axons across two *different* flies of *opposite* sexes (`FAFB` female brain + `MANC` male VNC); `BANC` resolves true individual-axon brain-to-motor-neuron connectivity inside a **single female specimen**—do not mix `MANC` male-specific abdominal/courtship circuits blindly when benchmarking female `BANC` pathways!"
+    - "SYNAPSE COUNT THRESHOLDING & UNOBSERVED BIOPHYSICS: Raw automated cleft detections contain `1–2`-synapse false-positive touches (`commonly threshold at >= 3–5 synapses` per directed pair and verify proofread status flags), and EM topology omits gap junctions, neuromodulatory volume transmission, and exact ion-channel time constants!"
+    - "SEXUAL DIMORPHISM & INDIVIDUAL VARIABILITY (`N=1` Specimen): Always validate whether circuit motifs inferred in `BANC` generalize across left/right hemisegments and `FAFB`/`Hemibrain`/`MANC` before claiming species-universal wiring invariants."
+citations:
+  primary_bib_keys:
+    - bates2026banc
+  related_bib_keys:
+    - dorkenwald2024flywire
+    - scheffer2020hemibrain
+  primary_doi_or_arxiv: "10.1038/s41586-026-10735-w"
+card_path: "cards/model_organisms_connectomics/banc_cns_connectome.md"
+last_verified: "2026-12-16"

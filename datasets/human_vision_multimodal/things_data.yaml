@@ -64,6 +64,7 @@ modeling:
     - "Ensure zero concept-level leakage: test images come from held-out THINGS object concepts—do not mix exemplars of the same concept across train and validation folds when claiming zero-shot category decoding."
     - "THINGS-EEG2 uses 100 ms SOA (10 Hz RSVP); late ERPs (>150 ms) overlap temporally with subsequent image onsets and require linear deconvolution or trial-averaged test conditions."
     - "Cross-species alignment with Macaque TVSD shares the exact 1,854-concept image pool—verify exact image filenames when pairing human MEG/fMRI with macaque V1/V4/IT."
+    - "PARTICIPANT-ACCESS REGIME CONFOUND IN `THINGS-EEG2` RETRIEVAL (`EVD-Bench`, `arXiv:2611.30061`): Published 200-way Top-1 scores conflate Within-Subject (`WS`), Joint-Subject (`JS`), and strict Leave-One-Subject-Out (`LOSO`) regimes (which shift Top-1 accuracy more than most architectural differences)—always declare the exact participant-access regime and verify zero-EEG / matched-wrong-EEG null controls!"
 citations:
   primary_bib_keys:
     - hebart2023things
@@ -74,6 +75,8 @@ citations:
     - stlaurent2026cneuromodthings
     - hebart2020spose
     - xu2025alljoined16m
+    - yu2026evdbench
+    - li2026neuroplato
   primary_doi_or_arxiv: "10.7554/eLife.82580"
 card_path: "cards/human_vision_multimodal/things_data.md"
-last_verified: "2026-11-25"
+last_verified: "2026-12-16"

@@ -1,0 +1,64 @@
+id: cephalonauts_one
+name: "Cephalonauts One (30-Hour/Subject Ultra-Deep Podcast Speech 3T fMRI Benchmark)"
+short_name: "Cephalonauts-1"
+category: human_language_speech
+species:
+  - human
+modalities:
+  - fMRI_3T
+  - Structural_MRI
+  - Behavior
+domains:
+  - natural_speech
+  - multimodal
+year: 2026
+summary_en: "Deepest available within-subject naturalistic speech 3T fMRI dataset (NeurIPS 2026 D&B; N=3 healthy adults × 30 hours/subject = 90 hours total) recorded across multi-session 5×15-min native-language French podcast listening, paired with aligned audio, word transcripts, stimulus embeddings, and a standardized held-out session audio-segment retrieval benchmark."
+summary_zh: "目前单被试采样最深的自然语音理解 3T fMRI 数据集（NeurIPS 2026 D&B）：3 名健康母语被试每人完成高达 30 小时（总计 90 小时，约为 UT-Speech 单被试时长的近 3 倍）的不重复法语播客收听扫描，配套时间对齐音频、转录文本、多模态特征嵌入及标准留出 session 音频片段检索基准。"
+scale:
+  n_subjects: 3
+  hours_per_subject: 30.0
+  total_hours: 90.0
+  n_stimuli: 120
+  n_channels_or_voxels: "Whole-brain 3T fMRI + session-wise anatomical T1w scans, aligned podcast waveforms, transcripts & precomputed audio/LLM embeddings"
+  sampling_rate_or_tr: "Whole-brain 3T fMRI across ~24 sessions/subject (five 15-min runs per session + 3 post-run comprehension checks)"
+brain_regions:
+  - Auditory_Cortex_HG_STG
+  - Temporal_Parietal_Language_Network
+  - Inferior_Frontal_Gyrus
+  - Default_Mode_Narrative_Network
+  - Whole-Brain
+data_formats:
+  - BIDS
+  - NIfTI
+  - Parquet_CSV
+access:
+  tier: registered
+  license: "Custom academic/research Data Use Agreement on Hugging Face (prohibits re-identification, volunteer contact, and clinical linkage)"
+  primary_portal: "Hugging Face"
+  accession_ids:
+    - "HuggingFace:karavela/cephalonauts_one"
+  urls:
+    homepage: "https://huggingface.co/datasets/karavela/cephalonauts_one"
+    project: "https://karavela.ai/en/research/cephalonauts-one"
+    paper: "https://arxiv.org/abs/2610.03558"
+  download_cli: "uvx --from huggingface_hub hf download karavela/cephalonauts_one --repo-type dataset  # requires accepting gated dataset terms on Hugging Face first"
+modeling:
+  recommended_tasks:
+    - within_subject_data_scaling_laws_for_speech_decoding
+    - held_out_session_audio_segment_retrieval_from_fmri
+    - long_context_narrative_llm_and_speech_model_encoding
+  standard_splits: "Official session-disjoint train / validation / test splits per participant: decoders are trained on up to ~25+ hours of within-subject podcast sessions and evaluated on held-out sessions via time-aligned **audio segment retrieval** (identifying the true podcast audio window among candidate segments)."
+  noise_ceiling_or_repeat_structure: "Podcasts are intentionally **never repeated across sessions** (`100%` unique naturalistic stimulus coverage across 30 h/subject, verified via 3 comprehension questions after every 15-min run); retrieval Top-1/Top-10 scaling curves remain unsaturated through the full 30 h/subject."
+  key_pitfalls:
+    - "NO MULTI-REPEAT NOISE CEILING (`0` Repeated Runs): Unlike `UT-Speech` (`wheretheressmoke` 10-repeat test story), Cephalonauts One never repeats podcasts across sessions to maximize unique training hours—evaluate via cross-validated retrieval rank/accuracy or single-trial encoding $r$ rather than multi-repeat `ncsnr` formulas!"
+    - "HRF & LONG-CONTEXT AUTOCORRELATION AT SEGMENT BOUNDARIES: Continuous podcast speech exhibits both `~6–10 s` BOLD hemodynamic delay and `30–120 s` topical/speaker autocorrelation—never sample retrieval negatives from adjacent windows of the same run without an explicit temporal exclusion buffer, and keep train/val/test strictly disjoint at the **session/episode** level!"
+    - "SMALL COHORT (`N=3`) & FRENCH PODCAST STIMULI: Designed explicitly for deep within-subject scaling (`30 h/subj`) on native French speech (*France Culture* podcasts etc.)—pair with broader cohorts (`Narratives` $N=345$, `LPP` $N=112$ EN/CN/FR) before generalizing population-level or cross-linguistic claims."
+citations:
+  primary_bib_keys:
+    - collas2026cephalonauts
+  related_bib_keys:
+    - lebel2023utspeech
+    - li2022lpp
+  primary_doi_or_arxiv: "arXiv:2610.03558"
+card_path: "cards/human_language_speech/cephalonauts_one.md"
+last_verified: "2026-12-16"

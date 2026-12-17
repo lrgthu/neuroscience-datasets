@@ -1,0 +1,69 @@
+id: laion_7t_fmri
+name: "LAION-fMRI (Deeply Sampled 7T Multi-Echo Visual Diversity Dataset)"
+short_name: "LAION-fMRI"
+category: human_vision_multimodal
+species:
+  - human
+modalities:
+  - fMRI_7T
+  - Structural_MRI
+  - Diffusion_MRI
+domains:
+  - natural_images
+  - object_recognition
+  - synthetic_ood
+  - retinotopy
+year: 2026
+summary_en: "Deeply sampled 1.8 mm 7T multi-echo fMRI dataset (ViCCo-Group / Hebart Lab) capturing 150 main image-viewing sessions (165 sessions total) across 5 core participants viewing 25,052 diverse LAION web images (including 1,492 shared images), shipped openly on AWS S3 (CC0) with GLMsingle betas, pRF retinotopy, localizers, diffusion MRI, and re:vision OOD splits."
+summary_zh: "Hebart 团队发布的超大规模 1.8 mm 7T 多回波自然视觉 fMRI 数据集：5 名核心被试共完成 150 个主实验扫描 session（总计 165 个 session，另含 2 名精准定位被试），观看 25,052 张超越 COCO 类别局限的 LAION 多样化自然图像（含 1,492 张全员共享图），神经数据以 CC0 托管于 AWS S3，附带 GLMsingle 单试次 beta、视网膜拓扑、扩散 MRI 及 re:vision 三级泛化划分。"
+scale:
+  n_subjects: 5
+  hours_per_subject: 33.0
+  total_hours: 165.0
+  n_stimuli: 25052
+  n_channels_or_voxels: "1.8 mm isotropic whole-brain 7T multi-echo BOLD (GLMsingle single-trial betas + FreeSurfer surfaces + pRF/fLoc ROIs)"
+  sampling_rate_or_tr: "7T multi-echo BOLD single-trial GLMsingle beta estimates across 30 main + 3 supplemental + 6 precision-mapping sessions/subject"
+brain_regions:
+  - V1
+  - V2
+  - V3
+  - hV4
+  - Ventral_Temporal_Cortex
+  - Dorsal_Visual_Stream
+  - Whole-Brain
+data_formats:
+  - BIDS
+  - NIfTI
+  - HDF5_MAT
+  - CIFTI_GIfTI
+access:
+  tier: open
+  license: "CC0-1.0 for all 7T fMRI data, GLMsingle betas, captions, embeddings & segmentations on AWS S3; raw web stimulus image HDF5 requires short non-commercial/no-AI-pretraining DUA"
+  primary_portal: "AWS Open Data"
+  accession_ids:
+    - "AWS:s3://laion-fmri"
+  urls:
+    homepage: "https://laion-fmri.hebartlab.com/"
+    code: "https://github.com/ViCCo-Group/LAION-fMRI"
+    splits_spec: "https://re-vision-initiative.org/generalization/"
+  download_cli: "aws s3 ls --no-sign-request --region us-west-2 s3://laion-fmri/  # or: python -m pip install 'laion-fmri @ git+https://github.com/ViCCo-Group/LAION-fMRI.git@main'"
+modeling:
+  recommended_tasks:
+    - within_vs_out_of_distribution_visual_encoding
+    - open_world_natural_image_decoding_beyond_coco
+    - multi_echo_7t_prf_and_category_selectivity_mapping
+  standard_splits: "Predefined `re:vision` three-tier generalization splits in `laion_fmri.splits`: (1) `tau` (80/20 distance-penalized within-distribution split), (2) `cluster_k5_0..4` (5-fold CLIP/DreamSim/DINOv2 feature-cluster OOD holdout), and (3) `ood` (`371` dedicated held-out OOD images), plus `881` multi-repeat (`12×`) test images per participant (`1,492` shared across all 5 subjects)."
+  noise_ceiling_or_repeat_structure: "Multi-repeat test sets (`12` presentations per test image in the 6,204-image/subject core subset; `1,492` shared images across `sub-01,03,05,06,07`) enable split-half / `ncsnr` single-voxel reliability estimation on training and test splits."
+  key_pitfalls:
+    - "NON-CONTIGUOUS SUBJECT IDs & MAPPING-ONLY SUBJECTS: The 5 main-experiment beta subjects are `sub-01, sub-03, sub-05, sub-06, sub-07` (`sub-02` is absent; `sub-04` and `sub-08` ONLY have 6-session precision-mapping retinotopy/localizers!)—always query `laion_fmri.discovery.get_subjects()` rather than looping `range(1, 6)`!"
+    - "NEAR-DUPLICATE WEB IMAGES ACROSS NAIVE SPLITS: Because stimuli are sampled from web-scale LAION pools, `2` of the `881` 12-repeat test images exhibit `>= 0.99` feature cosine similarity to a training image (`NeuroPlato` audit)—use the official distance-penalized `tau` / `cluster_k5_*` splits and deduplicate perceptual near-copies before reporting zero-shot retrieval!"
+    - "SPLIT-LICENSE ACCESS ASYMMETRY: All neural betas, captions, object segmentations, and pretrained embeddings download anonymously (`CC0-1.0`), whereas raw stimulus RGB pixels (`stimuli.h5`) require submitting the `laion_fmri` DUA form (prohibiting redistribution and general-purpose generative AI pretraining)."
+citations:
+  primary_bib_keys:
+    - zerbe2026laionfmri
+  related_bib_keys:
+    - li2026neuroplato
+    - hebart2023things
+  primary_doi_or_arxiv: "arXiv:2612.24909"
+card_path: "cards/human_vision_multimodal/laion_7t_fmri.md"
+last_verified: "2026-12-16"

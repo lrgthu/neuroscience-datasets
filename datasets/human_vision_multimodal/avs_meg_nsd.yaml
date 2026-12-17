@@ -1,0 +1,70 @@
+id: avs_meg_nsd
+name: "Active Visual Semantics (AVS — Free-Viewing NSD Scenes Head-Cast MEG & Eye-Tracking)"
+short_name: "AVS-MEG"
+category: human_vision_multimodal
+species:
+  - human
+modalities:
+  - MEG
+  - Eye_Tracking
+  - Structural_MRI
+  - Behavior
+domains:
+  - natural_images
+  - object_recognition
+  - multimodal
+year: 2026
+summary_en: "663 GiB head-cast MEG, high-speed eye-tracking, and FreeSurfer MRI dataset (N=5 subjects × 10 sessions) capturing >200,000 natural saccade- and fixation-locked neural epochs during active 4-second free exploration of 4,080 NSD scenes plus spoken scene captioning."
+summary_zh: "突破传统被动中心注视范式的自然主动视觉 MEG+眼动数据集（663 GiB，CC-BY-4.0）：5 名佩戴个体化定制头模的被试各完成 10 个 session，自由扫视探索 4,080 张 NSD 自然场景图（4 s/张），产出逾 20 万个注视点/眼跳锁时 MEG epoch、每次注视的物体语义标签、瞳孔动力学及 25% 试次的口头场景描述。"
+scale:
+  n_subjects: 5
+  hours_per_subject: 10.0
+  total_hours: 50.0
+  n_stimuli: 4080
+  n_channels_or_voxels: "Whole-head MEG with individualized 3D-printed head casts + FreeSurfer cortical surfaces, BEM models & MNE forward solutions (>200,000 fixation epochs)"
+  sampling_rate_or_tr: "Millisecond-resolved fixation- and saccade-locked MEG + continuous eye-tracking & pupilometry (4.0 s free-viewing per NSD scene)"
+brain_regions:
+  - V1
+  - Ventral_Temporal_Cortex
+  - Dorsal_Parietal_Oculomotor_Network
+  - Hippocampal_Memory_Encoding_Network
+  - Whole-Brain
+data_formats:
+  - BIDS
+  - FIF_MNE
+  - NIfTI
+  - Parquet_CSV
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "AWS Open Data"
+  accession_ids:
+    - "AWS:s3://kietzmannlab-avs"
+  urls:
+    homepage: "https://kietzmannlab.uni-osnabrueck.de/avs/"
+    aws_registry: "https://registry.opendata.aws/avs/"
+    code: "https://github.com/KietzmannLab/pyavs"
+    paper: "https://arxiv.org/abs/2609.01055"
+    natneuro_paper: "https://doi.org/10.1038/s41593-026-02285-1"
+  download_cli: "aws s3 ls --no-sign-request --region us-west-2 s3://kietzmannlab-avs/"
+modeling:
+  recommended_tasks:
+    - active_saccade_and_fixation_locked_visual_encoding
+    - cross_modal_alignment_with_nsd_7t_fmri_on_shared_4080_scenes
+    - gaze_trajectory_and_caption_memory_prediction
+  standard_splits: "Split strictly at the unique **NSD scene ID** level (`4,080` NSD scenes; never split consecutive fixations from the same 4-second scene trial across train and test!), matching `NSD` `shared1000` holdouts whenever bridging to NSD 7T fMRI."
+  noise_ceiling_or_repeat_structure: "Individualized head casts minimize cross-session sensor drift across all 10 sessions per participant, providing MNE-ready source forward solutions and >40,000 fixation epochs per subject."
+  key_pitfalls:
+    - "WITHIN-SCENE FIXATION AUTOCORRELATION & OVERLAPPING SACCADE ERFs: Within a `4.0 s` free-viewing trial (~10–14 fixations at ~250–300 ms inter-saccadic intervals), consecutive fixation-locked MEG epochs overlap temporally and share scene background—split train/val/test strictly by scene ID and deconvolve saccade kinematics (`amplitude`, `direction`, `pupil size`) from semantic fixation features!"
+    - "CORNEORETINAL EYE-MOVEMENT ARTIFACT CONTAMINATION: Free-viewing saccades inject large corneoretinal dipole and extraocular spike artifacts into frontal/temporal MEG sensors—use ICA/source-space projection and control regressors for gaze vector and saccade amplitude before claiming high-level prefrontal semantic coding!"
+    - "NSD `shared1000` BRIDGE ALIGNMENT: Because all `4,080` scenes are subsampled from `NSD`, cross-modal `AVS-MEG ↔ NSD-7T` models must hold out any NSD `shared1000` test images from pretraining."
+citations:
+  primary_bib_keys:
+    - sulewski2026avs
+    - sulewski2026fixation
+  related_bib_keys:
+    - allen2021nsd
+    - li2026neuroplato
+  primary_doi_or_arxiv: "10.1038/s41593-026-02285-1"
+card_path: "cards/human_vision_multimodal/avs_meg_nsd.md"
+last_verified: "2026-12-16"

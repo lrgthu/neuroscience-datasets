@@ -1,0 +1,65 @@
+id: nest_eeg_to_fmri
+name: "NEST (963-Subject Native-Anatomy EEG + Structural MRI to 4D fMRI Benchmark)"
+short_name: "NEST"
+category: human_resting_connectomics
+species:
+  - human
+modalities:
+  - EEG
+  - fMRI_3T
+  - Structural_MRI
+domains:
+  - natural_movies
+  - multimodal
+  - clinical_lifespan
+year: 2026
+summary_en: "Large-scale tri-modal benchmark (MIT & KU Leuven; arXiv:2612.18127) pairing 129-channel EEG, subject-specific T1w structural MRI, and native-anatomy 4D movie-watching 3T fMRI across N=963 ('The Present') and N=904 ('Despicable Me') Healthy Brain Network subjects—over 30× more subjects than classical simultaneous EEG-to-fMRI benchmarks."
+summary_zh: "超大规模跨模态个体原生解剖 EEG+sMRI→4D fMRI 预测基准（MIT 与 KU Leuven，2026）：利用共享自然电影刺激锁定，在高达 963 名（《The Present》）与 904 名（《神偷奶爸》）HBN 被试上配对 129 通道高密度脑电、个体 T1w 结构像与原生解剖空间 4D fMRI，被试规模较传统同步 EEG-fMRI 基准扩大逾 30 倍。"
+scale:
+  n_subjects: 963
+  hours_per_subject: 0.25
+  total_hours: 240.0
+  n_stimuli: 2
+  n_channels_or_voxels: "129-channel high-density EGI HydroCel EEG + individual 3D T1w structural MRI -> whole-brain native-anatomy 4D fMRI volumes"
+  sampling_rate_or_tr: "High-density scalp EEG + time-locked naturalistic film 3T fMRI (HBN movie-watching protocol)"
+brain_regions:
+  - Whole-Brain_Native_Anatomy_Volumes
+  - Whole-Scalp_129Ch_EGI_EEG
+data_formats:
+  - BIDS
+  - NIfTI
+  - Parquet_CSV
+  - HDF5_MAT
+access:
+  tier: open
+  license: "Open benchmark code & derived features on Hugging Face / GitHub; underlying CMI Healthy Brain Network raw neuroimaging open under CMI HBN non-reidentification terms"
+  primary_portal: "Hugging Face & CMI HBN (AWS Open Data)"
+  accession_ids:
+    - "HuggingFace:tcong13/NEST"
+    - "AWS:s3://fcp-indi/data/Projects/HBN"
+  urls:
+    homepage: "https://jd730.github.io/projects/NEST"
+    huggingface: "https://huggingface.co/datasets/tcong13/NEST"
+    code: "https://github.com/jd730/NEST"
+    paper: "https://arxiv.org/abs/2612.18127"
+  download_cli: "uvx --from huggingface_hub hf download tcong13/NEST --repo-type dataset  # raw HBN MRI/EEG at aws s3 ls --no-sign-request s3://fcp-indi/data/Projects/HBN/"
+modeling:
+  recommended_tasks:
+    - eeg_and_structural_mri_to_native_4d_fmri_synthesis
+    - unseen_subject_cortical_and_subcortical_bold_forecasting
+    - anatomical_prior_vs_electrophysiological_dynamics_ablation
+  standard_splits: "Strict **unseen-subject** train / validation / test splits across `N = 963` (*The Present*) and `N = 904` (*Despicable Me*) cohorts, scored on voxel-level native-space reconstruction, regional temporal correlation, and functional connectivity fidelity."
+  noise_ceiling_or_repeat_structure: "Shared time-locked movie stimuli across ~900+ subjects enable exact **group-average stimulus-evoked fMRI template baselines** (measuring whether a model predicts subject-specific neural deviations beyond the shared movie mean + static `T1w` anatomy!)."
+  key_pitfalls:
+    - "STIMULUS-LOCKED SEPARATE-SESSION PAIRING (NOT SIMULTANEOUS IN-SCANNER RECORDING!): Unlike `NeuroSync-Bench`, HBN EEG and fMRI were recorded in **separate sessions while watching the same movie**! Models can achieve high apparent correlation on unseen subjects simply by memorizing the **population-mean movie BOLD trajectory warped onto the target subject's `T1w` anatomy** (`0-EEG` structural-only baseline!)—ALWAYS report a **zero-EEG (`sMRI`-only) and shuffled-subject-EEG ablation floor**!"
+    - "DEVELOPMENTAL MOTION & CLINICAL HETEROGENEITY (`Ages 5–21`): Derived from `hbn_multimodal`, pediatric participants exhibit higher head motion and neurodevelopmental variability—stratify evaluation errors by age and framewise displacement (`FD`)."
+    - "UPSTREAM OVERLAP WITH `hbn_multimodal` & `EEGDash` HBN RELEASES: Exclude overlapping HBN `sub-NDAR*` IDs if using EEG encoders pretrained on HBN Release 1–11 (`EEGDash/eeg2025r*`)."
+citations:
+  primary_bib_keys:
+    - cong2026nest
+  related_bib_keys:
+    - alexander2017hbn
+    - kim2026neurosync
+  primary_doi_or_arxiv: "arXiv:2612.18127"
+card_path: "cards/human_resting_connectomics/nest_eeg_to_fmri.md"
+last_verified: "2026-12-16"

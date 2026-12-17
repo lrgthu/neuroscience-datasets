@@ -19,6 +19,7 @@
 - **Critical Modeling Pitfalls**:
   1. **Concept Disjointness**: During hyperparameter tuning, split training validation folds **by concept (`1,654` / `720` concepts)** rather than randomly splitting exemplars, otherwise category-level visual templates leak across folds.
   2. **RSVP Overlap in EEG2**: At `10 Hz` presentation (`100 ms` onset-to-onset), time windows `[0, 600 ms]` contain responses to $5$ consecutive images; random sequence order averages out neighbors on the `80`-repeat test set, but single-trial training benefits from temporal ridge deconvolution.
+  3. **Participant-Access Regime Confound (`EVD-Bench`, `yu2026evdbench`)**: Never compare `THINGS-EEG2` 200-way retrieval Top-1 scores across papers without matching participant-access regime (**Within-Subject**, **Joint-Subject**, vs. strict **Leave-One-Subject-Out** with/without unlabeled calibration) and running zero-EEG / matched-wrong-EEG sanity controls. (Note: `NeuroPlato` `li2026neuroplato` also reports an author-gated `N=10` mouse chronic Neuropixels THINGS extension, `MTSD`.)
 
 ## 4. Programmatic Download & Quickstart
 ```bash

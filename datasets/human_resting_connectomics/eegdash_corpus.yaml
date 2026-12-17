@@ -1,0 +1,64 @@
+id: eegdash_corpus
+name: "EEGDash Corpus (78-Dataset 13,854-Hour Training-Ready EEG Foundation Store)"
+short_name: "EEGDash-Corpus"
+category: human_resting_connectomics
+species:
+  - human
+modalities:
+  - EEG
+domains:
+  - resting_state
+  - motor_reaching
+  - natural_speech
+  - clinical_lifespan
+  - multimodal
+year: 2026
+summary_en: "3.75 TB deduplicated, training-ready public EEG foundation-model corpus (`eegdash-corpus-reve-v0`: 78 OpenNeuro `ds*` and NEMAR `nm*` datasets, ~7,272+ subjects, 13,853.6 hours, 4.97M 10-second windows at 200 Hz, mean 112 channels, ~6.2B tokens) in Zarr format, reproducing REVE-Base frozen linear-probe representations entirely from open redistributable archives."
+summary_zh: "面向脑电基础模型自监督预训练的大规模公开免申请 Zarr 语料库（`eegdash-corpus-reve-v0`：去重整合 78 个 OpenNeuro 与 NEMAR 公开脑电数据集、逾 7,272 名被试、13,853.6 小时、497 万条 200 Hz 10 秒样本、3.75 TB），完全基于可再分发开放数据复现了 REVE-Base 冻结线性探针性能。"
+scale:
+  n_subjects: 7272
+  hours_per_subject: 1.91
+  total_hours: 13853.6
+  n_stimuli: 78
+  n_channels_or_voxels: "Mean 112 scalp EEG channels across 78 heterogeneous studies (standardized to 200 Hz 10-second windows across 758 Zarr buckets)"
+  sampling_rate_or_tr: "Uniformly resampled to 200 Hz (4,966,388 windows × 10 s; raw source-rate BIDS also streamable by name via EEGDash)"
+brain_regions:
+  - Whole-Scalp_10_20_and_High_Density_EEG
+data_formats:
+  - Zarr_NPZ
+  - BIDS
+  - BrainVision_EDF
+access:
+  tier: open
+  license: "Source-inherited per-dataset licenses (CC0, CC-BY, CC-BY-SA, GPL-3.0; enforced via `--accept-licences` per-study manifest selector)"
+  primary_portal: "EEGDash Public Bucket & Hugging Face"
+  accession_ids:
+    - "EEGDash:eegdash-corpus-reve-v0"
+    - "HuggingFace:EEGDash/eegdash-corpus-v0"
+  urls:
+    homepage: "https://eegdash.org/corpus/reve_v0.html"
+    corpus_docs: "https://eegdash.org/corpus/"
+    huggingface: "https://huggingface.co/datasets/EEGDash/eegdash-corpus-v0"
+    code: "https://github.com/eegdash/eegdash-corpus"
+    paper: "https://arxiv.org/abs/2611.06356"
+  download_cli: "python -m pip install 'git+https://github.com/eegdash/EEGDash.git' && python -m eegdash.corpus download-zarr eegdash-corpus-reve-v0 --cache-dir ./eegdash-cache --accept-licences"
+modeling:
+  recommended_tasks:
+    - self_supervised_eeg_foundation_model_pretraining
+    - cross_montage_electrode_coordinate_tokenization
+    - openeegbench_frozen_vs_finetuned_transfer_auditing
+  standard_splits: "Pretrain self-supervised encoders on `eegdash-corpus-reve-v0` (filtering out any overlapping downstream OpenNeuro `ds*` / NEMAR `nm*` / MOABB studies by name!) and evaluate frozen linear probes & full fine-tuning on `OpenEEGBench` or held-out BCI/clinical cohorts."
+  noise_ceiling_or_repeat_structure: "Multi-seed full pretraining reproducibility benchmarked via `REVE-Base`: frozen linear probing achieves `0.331` chance-adjusted balanced accuracy on 7 `OpenEEGBench` tasks vs. `0.333` for official `REVE` (`0.200` untrained), within 2-seed variance."
+  key_pitfalls:
+    - "USE `eegdash-corpus-reve-v0` (NEVER DEPRECATED `v0`): The paper's original `v0` store (`77` datasets, `14,075 h`) inadvertently included **five datasets twice (`2,062` duplicate sessions, `227.4 h` leakage)** and has been retired; always pull `eegdash-corpus-reve-v0` (`78` datasets adding `Zhou2016`, `13,853.6 h`, strict manifest-level deduplication)!"
+    - "MASSIVE MOABB / OPENNEURO DOWNSTREAM BENCHMARK OVERLAP: The 78 datasets explicitly contain major BCI and perception benchmarks including `THINGS-EEG1` (`ds003825`), `Schirrmeister2017` (`nm000172`), `Cho2017` (`nm000245`), `Lee2019-MI/ERP/SSVEP` (`nm000338/323/273`), `Dreyer2023` (`nm000250`), `Shin2017A` (`nm000267`), and `PEERS` (`ds004395`, `9,111 h` = `65%` of total hours!)—always exclude target benchmark IDs via `datasets=[...]` and rebalance study sampling weights so `PEERS` does not dominate gradient updates!"
+    - "HETEROGENEOUS SOURCE LICENSES (`CC-BY-SA` & `GPL-3.0`): While most studies are `CC0`/`CC-BY`, subsets such as `Shin2017A` (`GPL-3.0`), `Sosulski2019` (`CC-BY-SA`), and `AlexMI` (`CC-BY-SA`) carry copyleft/ShareAlike terms—filter by manifest license column for commercial pretraining."
+citations:
+  primary_bib_keys:
+    - shahi2026eegdash
+  related_bib_keys:
+    - jayaram2018moabb
+    - obeid2016tueg
+  primary_doi_or_arxiv: "arXiv:2611.06356"
+card_path: "cards/human_resting_connectomics/eegdash_corpus.md"
+last_verified: "2026-12-16"

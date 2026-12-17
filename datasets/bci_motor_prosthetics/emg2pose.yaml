@@ -52,6 +52,7 @@ citations:
     - salter2024emg2pose
   related_bib_keys:
     - sivakumar2024emg2qwerty
+    - raftery2026myobench
   primary_doi_or_arxiv: "10.52202/079017-1770"
 card_path: "cards/bci_motor_prosthetics/emg2pose.md"
-last_verified: "2026-11-27"
+last_verified: "2026-12-16"

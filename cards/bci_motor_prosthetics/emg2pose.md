@@ -24,3 +24,4 @@ tar -xf emg2pose_dataset_mini.tar
 
 ## 5. Verified Primary References
 - **`salter2024emg2pose`**: Salter, S., Warren, R., Schlager, C., Spurr, A., Han, S., Bhasin, R., et al. (2024). *emg2pose: A Large and Diverse Benchmark for Surface Electromyographic Hand Pose Estimation*. NeurIPS (`10.52202/079017-1770`, `arXiv:2412.02725`).
+- **Companion sEMG Foundation Benchmark (`raftery2026myobench`)**: Raftery, W., Mamidanna, P., Barmpas, K., Zafeiriou, S. P., & Farina, D. (2026). *MyoBench: Benchmarking Surface Electromyography Foundation Models* (`arXiv:2611.08199`, `https://github.com/willraf/myo-bench`) — standardizes cross-user & cross-task sEMG foundation-model transfer evaluation across `emg2pose`, `emg2qwerty`, and Ninapro cohorts.

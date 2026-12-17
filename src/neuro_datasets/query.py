@@ -13,7 +13,9 @@ from typing import Any
 import yaml
 
 SYNONYM_MAP: Mapping[str, tuple[str, ...]] = {
-    "fmri": ("fmri", "fmri_7t", "fmri_3t", "fmri_4t"),
+    "fmri": ("fmri", "fmri_7t", "fmri_5t", "fmri_3t", "fmri_4t"),
+    "emg": ("emg", "semg", "neuromuscular", "wrist"),
+    "semg": ("semg", "emg", "neuromuscular", "wrist"),
     "ieeg": ("ieeg", "ecog_ieeg", "seeg", "intracranial", "ecog"),
     "ecog": ("ecog", "ecog_ieeg", "intracranial"),
     "nhp": ("nhp", "macaque", "marmoset", "primate"),

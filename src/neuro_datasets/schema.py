@@ -36,6 +36,7 @@ ALLOWED_SPECIES: frozenset[str] = frozenset(
 ALLOWED_MODALITIES: frozenset[str] = frozenset(
     {
         "fMRI_7T",
+        "fMRI_5T",
         "fMRI_3T",
         "fMRI_4T",
         "MEG",

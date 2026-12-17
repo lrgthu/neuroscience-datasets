@@ -18,4 +18,5 @@ datalad install https://github.com/OpenNeuroDatasets/ds002685.git
 ```
 
 ## 5. Verified Primary References
+- **`ponce2026ibc5`**: Ponce, A. F., Aggarwal, H., Shankar, S., Torre, J. J., Pinho, A. L., Thual, A., ..., & Thirion, B. (2026). *Individual Brain Charting: fifth release of high-resolution fMRI data for cognitive mapping*. Scientific Data, 13, 593 (`10.1038/s41597-026-06869-1`).
 - **`pinho2018ibc`**: Pinho, A. L., Amadon, A., Ruest, T., et al. (2018). *Individual Brain Charting, a high-resolution fMRI dataset for cognitive mapping*. Scientific Data (`10.1038/sdata.2018.105`).

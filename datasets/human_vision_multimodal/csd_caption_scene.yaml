@@ -1,0 +1,64 @@
+id: csd_caption_scene
+name: "Caption Scene Dataset (CSD — 4,400 Vision-Language Caption-Image Pair 3T fMRI)"
+short_name: "CSD"
+category: human_vision_multimodal
+species:
+  - human
+modalities:
+  - fMRI_3T
+  - Structural_MRI
+  - Behavior
+domains:
+  - natural_images
+  - reading
+  - multimodal
+year: 2026
+summary_en: "Large-scale cross-modal vision-language 3T fMRI dataset (N=8 healthy participants, 4,400 paired Chinese captions and MS-COCO naturalistic scenes) acquired during an explicit caption-image semantic consistency judgment task."
+summary_zh: "面向视觉-语言跨模态语义关联与对齐的大规模 3T fMRI 数据集（Scientific Data 2026）：8 名健康被试对 4,400 组配对的中文文本描述与自然场景图像进行语义一致性判断，同时采集对文本与图像的脑响应。"
+scale:
+  n_subjects: 8
+  hours_per_subject: 6.0
+  total_hours: 48.0
+  n_stimuli: 4400
+  n_channels_or_voxels: "Whole-brain 3T fMRI + FreeSurfer surfaces & trial-wise GLM response estimates across visual and language networks"
+  sampling_rate_or_tr: "Event-related 3T fMRI paired responses to caption and naturalistic scene stimuli across 8 participants"
+brain_regions:
+  - V1
+  - Ventral_Temporal_Cortex
+  - Angular_Gyrus_TPJ
+  - Temporal_Frontal_Language_Network
+  - Whole-Brain
+data_formats:
+  - BIDS
+  - NIfTI
+  - HDF5_MAT
+access:
+  tier: open
+  license: CC-BY-4.0
+  primary_portal: "Science Data Bank (ScienceDB)"
+  accession_ids:
+    - "ScienceDB:10.57760/sciencedb.27580"
+  urls:
+    homepage: "https://doi.org/10.57760/sciencedb.27580"
+    paper: "https://doi.org/10.1038/s41597-026-07248-6"
+  download_cli: "curl -sSL https://doi.org/10.57760/sciencedb.27580  # open CC-BY-4.0 download from ScienceDB (DOI: 10.57760/sciencedb.27580)"
+modeling:
+  recommended_tasks:
+    - cross_modal_vision_language_brain_alignment
+    - semantic_congruence_and_mismatch_prediction_error_encoding
+    - modality_invariant_semantic_hub_localization
+  standard_splits: "Group train/validation/test folds strictly by **paired `(caption, COCO_scene)` stimulus ID** (and filter out any COCO images overlapping `NSD` `shared1000` or `THINGS` test concepts when used inside multi-dataset pretraining such as `NeuroPlato`)."
+  noise_ceiling_or_repeat_structure: "Within-subject encoding reliability across 8 participants (`6` high-SNR COCO-subset participants used in `NeuroPlato` multi-dataset visual benchmarking) with behavioral semantic-consistency accuracy verification."
+  key_pitfalls:
+    - "PAIRED CAPTION-IMAGE HRF & SEMANTIC LEAKAGE: Because each trial pairs a Chinese caption with a naturalistic scene for semantic congruence judgment, splitting caption responses and scene responses from the same pair across train and test leaks shared semantic content and sequential HRF carryover—always group CV folds by pair ID!"
+    - "MS-COCO STIMULUS OVERLAP WITH `NSD` & `BOLD5000`: CSD scenes draw from MS-COCO; when co-training multi-dataset visual foundation models (`NeuroPlato`), explicitly remove CSD images matching `NSD` `shared1000`, `BOLD5000` test images, or `THINGS` held-out test concepts!"
+    - "DECISION / MISMATCH SIGNAL IN CONGRUENT vs. INCONGRUENT TRIALS: Frontoparietal and anterior temporal responses reflect explicit semantic verification/mismatch detection in addition to passive sensory encoding—model congruence condition (`match` vs. `mismatch`) as an explicit covariate."
+citations:
+  primary_bib_keys:
+    - li2026csd
+  related_bib_keys:
+    - shen2026avid
+    - li2026neuroplato
+  primary_doi_or_arxiv: "10.1038/s41597-026-07248-6"
+card_path: "cards/human_vision_multimodal/csd_caption_scene.md"
+last_verified: "2026-12-16"
